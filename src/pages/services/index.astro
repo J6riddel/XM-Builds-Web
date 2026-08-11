@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config/site';
+
+const services = (await getCollection('services')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const breadcrumbs = [{ name: 'Home', path: '/' }];
+---
+
+<BaseLayout
+  title="Our Services | Decks & Fences in York Region | XM Builds"
+  description="Custom decks and fence installation across Aurora, Vaughan and York Region — built to the Ontario Building Code with permits handled for you."
+  path="/services/"
+  schemaName="Services"
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    h1="Our Services"
+    lede={`Decks, fences and outdoor structures across ${SITE.serviceAreaLabel}.`}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <div class="container-page py-12">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {
+        services.map((service) => (
+          <a
+            href={`/services/${service.id}/`}
+            class="block rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-brand-400"
+          >
+            <h2 class="text-xl font-semibold text-brand-900">{service.data.shortName}</h2>
+            <p class="mt-2 leading-relaxed text-slate-600">{service.data.summary}</p>
+            <span class="mt-4 inline-block font-medium text-brand-600">Learn more →</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <CtaBand
+      headingId="cta"
+      heading="Not sure where to start?"
+      body="Tell us what you're planning and we'll talk you through the options and what's involved."
+    />
+  </div>
+</BaseLayout>

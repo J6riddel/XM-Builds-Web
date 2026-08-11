@@ -1,0 +1,89 @@
+---
+/**
+ * Renders permit/bylaw figures with their official source and verification date
+ * attached — always, by construction.
+ *
+ * Why this component exists: on page one for Vaughan deck permits, three
+ * sources currently state three different thresholds, and the top result is a
+ * contractor re-hosting the town's PDF. Publishing numbers without provenance is
+ * how that mess happened. Requiring `sourceUrl` and `verifiedDate` as props
+ * means a permit figure physically cannot ship without them.
+ *
+ * These rules also change. The staleness notice is not decoration — it tells a
+ * homeowner exactly how much to trust what they're reading.
+ */
+interface Props {
+  city: string;
+  sourceUrl: string;
+  sourceLabel: string;
+  verifiedDate: Date;
+  facts: { label: string; value: string; note?: string }[];
+}
+
+const { city, sourceUrl, sourceLabel, verifiedDate, facts } = Astro.props;
+
+const formatted = verifiedDate.toLocaleDateString('en-CA', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const monthsOld =
+  (Date.now() - verifiedDate.getTime()) / (1000 * 60 * 60 * 24 * 30.44);
+const isStale = monthsOld > 6;
+---
+
+<section
+  aria-labelledby="permit-facts"
+  class="my-10 overflow-hidden rounded-xl border border-brand-200 bg-brand-50"
+>
+  <div class="border-b border-brand-200 bg-brand-100/60 px-5 py-4">
+    <h2 id="permit-facts" class="text-lg font-bold text-brand-900">
+      {city} deck permit requirements at a glance
+    </h2>
+    <p class="mt-1 text-sm text-brand-800">
+      Verified against the {city} building department on
+      <time datetime={verifiedDate.toISOString().slice(0, 10)}>{formatted}</time>.
+    </p>
+  </div>
+
+  <dl class="divide-y divide-brand-200">
+    {
+      facts.map((fact) => (
+        <div class="grid gap-1 px-5 py-4 sm:grid-cols-3 sm:gap-4">
+          <dt class="text-sm font-semibold text-brand-900">{fact.label}</dt>
+          <dd class="sm:col-span-2">
+            <span class="text-base font-medium text-slate-800">{fact.value}</span>
+            {fact.note && <span class="mt-1 block text-sm text-slate-600">{fact.note}</span>}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <div class="space-y-2 border-t border-brand-200 bg-white px-5 py-4 text-sm text-slate-600">
+    <p>
+      <strong class="font-semibold text-brand-900">Source:</strong>{' '}
+      <a
+        href={sourceUrl}
+        rel="noopener nofollow"
+        target="_blank"
+        class="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-800"
+      >
+        {sourceLabel}
+      </a>
+    </p>
+    <p>
+      By-laws and fees change. Confirm current requirements with the {city} building
+      department before you start work — we'll gladly walk you through it.
+    </p>
+    {
+      isStale && (
+        <p class="rounded-md bg-amber-50 px-3 py-2 font-medium text-amber-900">
+          ⚠ This information was last verified more than six months ago and may be
+          out of date.
+        </p>
+      )
+    }
+  </div>
+</section>

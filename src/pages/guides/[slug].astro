@@ -1,0 +1,133 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PermitBlock from '../../components/PermitBlock.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const data = guide.data;
+const { Content } = await render(guide);
+
+const path = `/guides/${guide.id}/`;
+
+const allGuides = await getCollection('guides');
+const otherGuides = allGuides.filter((g) => g.id !== guide.id);
+
+const relatedService = data.relatedServiceSlug
+  ? (await getCollection('services')).find((s) => s.id === data.relatedServiceSlug)
+  : undefined;
+
+const relatedLocation = data.relatedLocationSlug
+  ? (await getCollection('locations')).find((l) => l.id === data.relatedLocationSlug)
+  : undefined;
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Permit Guides', path: '/guides/' },
+];
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  path={path}
+  pageType="guide"
+  schemaName={data.h1}
+  faqs={data.faqs}
+  breadcrumbs={breadcrumbs}
+  publishedDate={data.publishedDate}
+  modifiedDate={data.modifiedDate ?? data.verifiedDate}
+>
+  <PageHero
+    h1={data.h1}
+    eyebrow={`${data.city}, Ontario`}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <div class="container-page py-10">
+    <div class="max-w-3xl">
+      {/* The direct answer sits above everything else: it's what the visitor
+          came for, and it's the passage most likely to win a featured snippet. */}
+      <div class="rounded-xl border-l-4 border-accent-500 bg-amber-50 p-5 sm:p-6">
+        <p class="text-lg font-medium leading-relaxed text-brand-900">
+          {data.quickAnswer}
+        </p>
+      </div>
+
+      <PermitBlock
+        city={data.city}
+        sourceUrl={data.sourceUrl}
+        sourceLabel={data.sourceLabel}
+        verifiedDate={data.verifiedDate}
+        facts={data.facts}
+      />
+
+      <div class="prose-page">
+        <Content />
+      </div>
+
+      <FaqAccordion
+        faqs={data.faqs}
+        heading={`${data.city} deck permit FAQs`}
+      />
+
+      <section aria-labelledby="related" class="mt-14">
+        <h2 id="related" class="text-2xl font-bold sm:text-3xl">Related pages</h2>
+        <ul class="mt-5 space-y-3">
+          {
+            relatedService && (
+              <li>
+                <a
+                  href={`/services/${relatedService.id}/`}
+                  class="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-800"
+                >
+                  {relatedService.data.shortName} across York Region
+                </a>
+              </li>
+            )
+          }
+          {
+            relatedLocation && (
+              <li>
+                <a
+                  href={`/service-areas/${relatedLocation.id}/`}
+                  class="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-800"
+                >
+                  General contracting in {relatedLocation.data.city}
+                </a>
+              </li>
+            )
+          }
+          {
+            otherGuides.map((other) => (
+              <li>
+                <a
+                  href={`/guides/${other.id}/`}
+                  class="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-800"
+                >
+                  How the rules compare in {other.data.city}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <CtaBand
+        headingId="cta"
+        heading={`Building a deck in ${data.city}?`}
+        body="We prepare the drawings, submit the permit application and book the inspections — so the deck gets built once."
+      />
+    </div>
+  </div>
+</BaseLayout>

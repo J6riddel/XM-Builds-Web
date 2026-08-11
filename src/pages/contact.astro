@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { SITE, telHref, hasRealNAP } from '../config/site';
+
+const breadcrumbs = [{ name: 'Home', path: '/' }];
+
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const hoursByDay = new Map<string, string>();
+for (const slot of SITE.openingHours) {
+  for (const day of slot.days) hoursByDay.set(day, `${slot.opens} – ${slot.closes}`);
+}
+---
+
+<BaseLayout
+  title="Contact XM Builds | Free Estimates in York Region"
+  description="Request a free estimate for a deck, fence or renovation in Aurora, Vaughan or York Region. Fixed written quotes after an on-site visit."
+  path="/contact/"
+  schemaName="Contact XM Builds"
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    h1="Contact XM Builds"
+    lede="Tell us about your project and we'll come out, measure, and give you a fixed written price."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <div class="container-page py-12">
+    <div class="grid gap-10 lg:grid-cols-5">
+      <div class="lg:col-span-3">
+        <QuoteForm />
+      </div>
+
+      <aside class="lg:col-span-2">
+        <h2 class="text-2xl font-bold">Get in touch</h2>
+
+        <address class="mt-5 space-y-4 not-italic">
+          {
+            hasRealNAP ? (
+              <>
+                <div>
+                  <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Phone</p>
+                  <a href={telHref} class="text-lg font-bold text-brand-700 hover:text-brand-500">
+                    {SITE.phoneDisplay}
+                  </a>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Email</p>
+                  <a href={`mailto:${SITE.email}`} class="text-brand-700 hover:text-brand-500">
+                    {SITE.email}
+                  </a>
+                </div>
+              </>
+            ) : (
+              <p class="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                <strong class="font-semibold">Setup needed:</strong> add the business
+                phone and email to <code class="font-mono">src/config/site.ts</code>.
+              </p>
+            )
+          }
+
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">
+              Service area
+            </p>
+            <p class="text-slate-700">{SITE.serviceAreaLabel}</p>
+            <p class="mt-1 text-sm text-slate-600">{SITE.serviceAreas.join(' · ')}</p>
+          </div>
+        </address>
+
+        <h2 class="mt-10 text-2xl font-bold">Hours</h2>
+        <dl class="mt-4 divide-y divide-slate-200 border-y border-slate-200 text-sm">
+          {
+            days.map((day) => (
+              <div class="flex items-center justify-between py-2.5">
+                <dt class="font-medium text-slate-700">{day}</dt>
+                <dd class="text-slate-600">{hoursByDay.get(day) ?? 'Closed'}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

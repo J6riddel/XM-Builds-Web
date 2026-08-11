@@ -1,0 +1,39 @@
+---
+import { SITE, telHref, hasRealNAP } from '../config/site';
+
+interface Props {
+  heading: string;
+  body?: string;
+  headingId?: string;
+  /** Renders as H2 by default; pass 'h3' when nested under an existing H2. */
+  as?: 'h2' | 'h3';
+}
+
+const { heading, body, headingId, as = 'h2' } = Astro.props;
+const Heading = as;
+---
+
+<section
+  aria-labelledby={headingId}
+  class="mt-14 rounded-xl bg-brand-900 px-6 py-10 text-center sm:px-10"
+>
+  <Heading id={headingId} class="text-2xl font-bold text-white sm:text-3xl">
+    {heading}
+  </Heading>
+
+  {body && <p class="mx-auto mt-3 max-w-2xl text-brand-100">{body}</p>}
+
+  <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+    <a href="/contact/" class="btn-primary w-full sm:w-auto">Get a free estimate</a>
+    {
+      hasRealNAP && (
+        <a
+          href={telHref}
+          class="btn w-full border-2 border-white/30 text-white hover:border-white/60 sm:w-auto"
+        >
+          Call {SITE.phoneDisplay}
+        </a>
+      )
+    }
+  </div>
+</section>

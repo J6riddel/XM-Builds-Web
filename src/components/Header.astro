@@ -1,0 +1,77 @@
+---
+import { SITE, telHref, hasRealNAP } from '../config/site';
+
+const nav = [
+  { label: 'Services', href: '/services/' },
+  { label: 'Service Areas', href: '/service-areas/' },
+  { label: 'Permit Guides', href: '/guides/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+const current = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="container-page flex h-16 items-center justify-between gap-4 sm:h-20">
+    <a href="/" class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-brand-900 sm:text-xl">
+      {/* Brand mark is a link, never a heading — an <h1> here would compete with
+          the real page H1 and break the one-H1-per-page rule sitewide. */}
+      <span
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md bg-brand-800 text-sm font-black text-accent-400"
+        aria-hidden="true">XM</span
+      >
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-6 lg:flex">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={current.startsWith(item.href) ? 'page' : undefined}
+            class="text-sm font-medium text-slate-600 transition-colors hover:text-brand-700 aria-[current=page]:text-brand-800 aria-[current=page]:underline aria-[current=page]:underline-offset-4"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      {
+        /* Click-to-call is the single highest-value mobile action on a
+           contractor site — most visitors are on a phone and want to talk to
+           someone. It stays visible at every breakpoint. */
+        hasRealNAP && (
+          <a
+            href={telHref}
+            class="text-sm font-bold text-brand-800 hover:text-brand-600 sm:text-base"
+          >
+            <span class="sr-only">Call us at </span>
+            {SITE.phoneDisplay}
+          </a>
+        )
+      }
+      <a href="/contact/" class="btn-primary px-4! py-2! text-sm">Free Estimate</a>
+    </div>
+  </div>
+
+  <nav aria-label="Main (compact)" class="border-t border-slate-100 lg:hidden">
+    <ul class="container-page flex gap-5 overflow-x-auto py-2 text-sm">
+      {
+        nav.map((item) => (
+          <li class="shrink-0">
+            <a
+              href={item.href}
+              aria-current={current.startsWith(item.href) ? 'page' : undefined}
+              class="font-medium text-slate-600 aria-[current=page]:text-brand-800"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

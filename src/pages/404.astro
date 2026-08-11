@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<BaseLayout
+  title="Page not found | XM Builds"
+  description="That page doesn't exist. Browse our services, service areas or deck permit guides instead."
+  path="/404/"
+  schemaName="Page not found"
+>
+  <PageHero h1="Page not found" lede="That page doesn't exist — here's where to go instead." />
+
+  <div class="container-page py-12">
+    <ul class="space-y-3 text-lg">
+      <li><a href="/" class="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-800">Home</a></li>
+      <li><a href="/services/" class="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-800">Services</a></li>
+      <li><a href="/service-areas/" class="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-800">Service areas</a></li>
+      <li><a href="/guides/" class="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-800">Deck permit guides</a></li>
+      <li><a href="/contact/" class="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-800">Contact</a></li>
+    </ul>
+  </div>
+</BaseLayout>

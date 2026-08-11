@@ -1,0 +1,75 @@
+{
+  "municipality": "Town of Aurora",
+  "province": "ON",
+  "topic": "deck-permit",
+  "verifiedDate": "2026-08-11",
+  "sources": [
+    {
+      "label": "Town of Aurora — Decks",
+      "url": "https://www.aurora.ca/home-and-property/building-and-renovating/decks/"
+    },
+    {
+      "label": "Town of Aurora — Deck Construction Guide (PDF, 15pp)",
+      "url": "https://www.aurora.ca/media/10rbous0/deck-construction-guide.pdf"
+    },
+    {
+      "label": "Town of Aurora — Application to Construct or Demolish (2026)",
+      "url": "https://www.aurora.ca/media/vvgfucui/application-to-construct-or-demolish_2026.pdf"
+    },
+    {
+      "label": "Town of Aurora — Permit Fee Handout (2026)",
+      "url": "https://www.aurora.ca/media/qtrlvlvl/permit-fee-handout-2026.pdf"
+    }
+  ],
+  "permitRequired": {
+    "heightThreshold": {
+      "metric": "0.6 m",
+      "imperial": "2 ft",
+      "statement": "Decks less than 2 feet (0.6 m) above finished grade do not require a building permit, but must still comply with zoning requirements."
+    },
+    "areaExemption": null,
+    "notes": "Aurora's published guidance states a height trigger only — unlike Vaughan, no square-footage exemption is published alongside it. Decks below the height threshold still have to satisfy zoning (setbacks, lot coverage)."
+  },
+  "construction": {
+    "guardRailingHeight": {
+      "metric": "1070 mm",
+      "imperial": "42 in",
+      "note": "Guard height per the Aurora deck construction guide."
+    },
+    "footingDepth": {
+      "metric": "1200 mm",
+      "imperial": "approx. 47 in",
+      "note": "Minimum depth to below the frost line."
+    }
+  },
+  "zoning": {
+    "setbacks": "Setback dimensions to all property lines must be shown on the site plan. Aurora does not publish a single universal setback figure — it depends on the zone the property sits in.",
+    "lotCoverage": "Not published in the deck guide; governed by the applicable zoning by-law."
+  },
+  "application": {
+    "requiredDocuments": [
+      "Completed building permit application form",
+      "Recent site plan showing dimensions of existing buildings and setbacks to all property lines",
+      "Construction drawings: framing plan, elevation, section and details",
+      "Registered Maintenance Easement documentation (where applicable)"
+    ],
+    "submission": "Applications are submitted electronically.",
+    "fees": "Payable at time of application by cheque, cash, debit or credit card. Aurora publishes a separate annual fee handout rather than a single deck figure — see the 2026 permit fee handout.",
+    "processingTimeline": null
+  },
+  "inspections": [
+    "Prior to backfilling foundations (piers)",
+    "After completion of project"
+  ],
+  "researchNotes": {
+    "opportunity": "No serious competitor covers Aurora deck permits. local.click has programmatic deck-permit pages for Newmarket, Vaughan, Brampton, Barrie and Whitby but NOT Aurora. Elmid owns Richmond Hill. The Aurora SERP is contractor-rehosted PDFs, Facebook and Reddit.",
+    "serpAsOf": "2026-08-10",
+    "topResults": [
+      "yourdeck.ca — re-hosted Town of Aurora PDF (position 1)",
+      "backyardsolutions.ca — re-hosted PDF (position 2)",
+      "Facebook group post (position 3)",
+      "Reddit r/oakville (position 4)",
+      "demexdecks.com — re-hosted PDF (position 5)"
+    ]
+  }
+}

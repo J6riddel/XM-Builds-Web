@@ -1,0 +1,171 @@
+---
+/**
+ * Emits a single JSON-LD @graph for the page.
+ *
+ * Research finding driving this component: across the entire first page of
+ * results for "deck permit Richmond Hill" and "deck permit Aurora", not one
+ * competitor uses FAQPage schema. Elmid uses Article+WebPage, GV Decks ships no
+ * structured data at all, and the rest are PDFs. Emitting valid FAQPage on the
+ * guides is free rich-result eligibility nobody in this market has claimed.
+ *
+ * Every node hangs off one LocalBusiness @id so search engines resolve the whole
+ * graph to a single business entity rather than several disconnected ones.
+ */
+import { SITE, hasRealNAP } from '../config/site';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  pageType: 'home' | 'service' | 'location' | 'guide' | 'page';
+  path: string;
+  name: string;
+  description: string;
+  faqs?: FaqItem[];
+  /** Ordered ancestors, excluding the current page. */
+  breadcrumbs?: { name: string; path: string }[];
+  serviceName?: string;
+  areaServed?: string[];
+  publishedDate?: Date;
+  modifiedDate?: Date;
+}
+
+const {
+  pageType,
+  path,
+  name,
+  description,
+  faqs = [],
+  breadcrumbs = [],
+  serviceName,
+  areaServed,
+  publishedDate,
+  modifiedDate,
+} = Astro.props;
+
+const abs = (p: string) => new URL(p, SITE.url).href;
+const BUSINESS_ID = `${SITE.url}/#business`;
+const pageUrl = abs(path);
+
+/** Drop empty strings, nulls and empty arrays so no hollow fields ship. */
+function clean<T extends Record<string, unknown>>(obj: T): Partial<T> {
+  return Object.fromEntries(
+    Object.entries(obj).filter(([, v]) => {
+      if (v === undefined || v === null || v === '') return false;
+      if (Array.isArray(v) && v.length === 0) return false;
+      return true;
+    })
+  ) as Partial<T>;
+}
+
+// --- LocalBusiness -----------------------------------------------------------
+// Only publish contact details that are real. Emitting placeholder NAP would be
+// worse than emitting none: schema that disagrees with the Google Business
+// Profile actively undermines the local signals it's meant to strengthen.
+const address = clean({
+  '@type': 'PostalAddress',
+  streetAddress: SITE.hasStorefront ? SITE.address.street : undefined,
+  addressLocality: SITE.address.locality,
+  addressRegion: SITE.address.region,
+  postalCode: SITE.address.postalCode,
+  addressCountry: SITE.address.country,
+});
+
+const business = clean({
+  '@type': 'GeneralContractor',
+  '@id': BUSINESS_ID,
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.tagline,
+  telephone: hasRealNAP ? SITE.phone : undefined,
+  email: hasRealNAP ? SITE.email : undefined,
+  address,
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SITE.geo.latitude,
+    longitude: SITE.geo.longitude,
+  },
+  areaServed: SITE.serviceAreas.map((city) => ({
+    '@type': 'City',
+    name: `${city}, ON`,
+  })),
+  openingHoursSpecification: SITE.openingHours.map((slot) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: slot.days,
+    opens: slot.opens,
+    closes: slot.closes,
+  })),
+  sameAs: Object.values(SITE.social).filter(Boolean),
+});
+
+const graph: Record<string, unknown>[] = [business];
+
+// --- BreadcrumbList ----------------------------------------------------------
+if (breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumbs`,
+    itemListElement: [...breadcrumbs, { name, path }].map((crumb, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: crumb.name,
+      item: abs(crumb.path),
+    })),
+  });
+}
+
+// --- Service -----------------------------------------------------------------
+if ((pageType === 'service' || pageType === 'location') && serviceName) {
+  graph.push(
+    clean({
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: serviceName,
+      description,
+      provider: { '@id': BUSINESS_ID },
+      areaServed: (areaServed ?? SITE.serviceAreas).map((city) => ({
+        '@type': 'City',
+        name: `${city}, ON`,
+      })),
+    })
+  );
+}
+
+// --- Article (guides) --------------------------------------------------------
+if (pageType === 'guide') {
+  graph.push(
+    clean({
+      '@type': 'Article',
+      '@id': `${pageUrl}#article`,
+      headline: name,
+      description,
+      mainEntityOfPage: pageUrl,
+      author: { '@id': BUSINESS_ID },
+      publisher: { '@id': BUSINESS_ID },
+      datePublished: publishedDate?.toISOString(),
+      dateModified: (modifiedDate ?? publishedDate)?.toISOString(),
+    })
+  );
+}
+
+// --- FAQPage -----------------------------------------------------------------
+// The differentiator. Answers must match the visible on-page text exactly —
+// Google treats schema that doesn't reflect visible content as a violation.
+if (faqs.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  });
+}
+
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />

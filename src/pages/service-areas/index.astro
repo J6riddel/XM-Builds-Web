@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config/site';
+
+const locations = await getCollection('locations');
+const breadcrumbs = [{ name: 'Home', path: '/' }];
+---
+
+<BaseLayout
+  title="Service Areas | Decks & Fences Across York Region"
+  description="XM Builds serves Aurora, Vaughan and the surrounding York Region communities with custom decks, fences and outdoor structures."
+  path="/service-areas/"
+  schemaName="Service Areas"
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    h1="Service Areas"
+    lede={`We build across ${SITE.serviceAreaLabel}, and we know that permit rules change from one town to the next.`}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <div class="container-page py-12">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {
+        locations.map((location) => (
+          <a
+            href={`/service-areas/${location.id}/`}
+            class="block rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-brand-400"
+          >
+            <h2 class="text-xl font-semibold text-brand-900">{location.data.city}, ON</h2>
+            <p class="mt-2 leading-relaxed text-slate-600">{location.data.intro}</p>
+            <span class="mt-4 inline-block font-medium text-brand-600">
+              See {location.data.city} details →
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <section aria-labelledby="also" class="mt-12">
+      <h2 id="also" class="text-2xl font-bold sm:text-3xl">We also work in</h2>
+      <ul class="mt-5 flex flex-wrap gap-2">
+        {
+          SITE.serviceAreas.map((area) => (
+            <li class="rounded-full bg-slate-100 px-4 py-1.5 text-sm font-medium text-slate-700">
+              {area}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-4 text-slate-600">
+        Detailed pages for these towns are on the way. In the meantime, get in
+        touch and we'll confirm the requirements for your address.
+      </p>
+    </section>
+
+    <CtaBand
+      headingId="cta"
+      heading="Not sure if we cover your town?"
+      body="Ask — we work throughout York Region and the surrounding area."
+    />
+  </div>
+</BaseLayout>

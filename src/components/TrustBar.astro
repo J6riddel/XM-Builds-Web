@@ -1,0 +1,45 @@
+---
+/**
+ * Trust signals, rendered only where real.
+ *
+ * Research finding: the market leaders publish hard numbers — RenoHeal posts
+ * "$5M insured, WSIB covered, $150 min + $90/hr", Green Side Up posts a 10-year
+ * warranty and TrexPro Platinum status. Everyone ranking below them writes
+ * "quality craftsmanship you can trust".
+ *
+ * So this component renders nothing at all rather than invent filler: an empty
+ * strip is an honest prompt to go fill in src/config/site.ts, whereas vague
+ * claims are worse than silence.
+ */
+import { SITE } from '../config/site';
+
+const { trust } = SITE;
+
+const signals = [
+  trust.licenceNumber && { label: 'Licensed', value: `Licence ${trust.licenceNumber}` },
+  trust.insuranceAmount && { label: 'Insured', value: trust.insuranceAmount },
+  trust.wsibCovered && { label: 'WSIB', value: 'WSIB covered' },
+  trust.yearsInBusiness && { label: 'Experience', value: `${trust.yearsInBusiness}+ years` },
+  trust.warrantyYears && { label: 'Warranty', value: `${trust.warrantyYears}-year workmanship warranty` },
+  trust.quoteResponseTime && { label: 'Response', value: `Quotes ${trust.quoteResponseTime}` },
+  ...trust.certifications.map((cert) => ({ label: 'Certified', value: cert })),
+].filter(Boolean) as { label: string; value: string }[];
+---
+
+{
+  signals.length > 0 && (
+    <div class="border-y border-slate-200 bg-slate-50">
+      <ul class="container-page flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-4 text-sm">
+        {signals.map((signal) => (
+          <li class="flex items-center gap-2 font-medium text-slate-700">
+            <span aria-hidden="true" class="text-accent-600">✓</span>
+            <span>
+              <span class="sr-only">{signal.label}: </span>
+              {signal.value}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

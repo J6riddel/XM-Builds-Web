@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const guides = (await getCollection('guides')).sort((a, b) =>
+  a.data.city.localeCompare(b.data.city)
+);
+
+const breadcrumbs = [{ name: 'Home', path: '/' }];
+---
+
+<BaseLayout
+  title="Deck Permit Guides for York Region | XM Builds"
+  description="Plain-language deck permit guides for Aurora and Vaughan, checked against each municipality's own published requirements and dated on the page."
+  path="/guides/"
+  schemaName="Permit Guides"
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    h1="Deck Permit Guides"
+    lede="Permit rules differ from one municipality to the next. These guides set out what each town actually requires, with the official source linked and the date we checked it."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <div class="container-page py-12">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {
+        guides.map((guide) => (
+          <a
+            href={`/guides/${guide.id}/`}
+            class="block rounded-xl border border-brand-200 bg-brand-50 p-6 transition-colors hover:border-brand-400"
+          >
+            <h2 class="text-xl font-semibold text-brand-900">
+              Deck permits in {guide.data.city}
+            </h2>
+            <p class="mt-2 leading-relaxed text-slate-600">{guide.data.description}</p>
+            <p class="mt-3 text-sm text-slate-500">
+              Verified{' '}
+              <time datetime={guide.data.verifiedDate.toISOString().slice(0, 10)}>
+                {guide.data.verifiedDate.toLocaleDateString('en-CA', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </time>
+            </p>
+          </a>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 max-w-3xl rounded-lg bg-slate-50 p-4 text-sm leading-relaxed text-slate-600">
+      These guides are provided as general information, not legal advice. By-laws
+      and fees change — always confirm current requirements with your municipality
+      before starting work.
+    </p>
+
+    <CtaBand
+      headingId="cta"
+      heading="Rather we just handled it?"
+      body="We prepare the drawings, submit the application and book the inspections as part of the build."
+    />
+  </div>
+</BaseLayout>

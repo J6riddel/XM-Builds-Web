@@ -1,0 +1,92 @@
+---
+import { SITE, telHref, hasRealNAP } from '../config/site';
+
+const year = new Date().getFullYear();
+
+const services = [
+  { label: 'Custom Decks', href: '/services/custom-decks/' },
+  { label: 'Fence Installation', href: '/services/fence-installation/' },
+];
+
+const areas = [
+  { label: 'Aurora', href: '/service-areas/aurora/' },
+  { label: 'Vaughan', href: '/service-areas/vaughan/' },
+];
+
+const guides = [
+  { label: 'Deck Permits in Aurora', href: '/guides/deck-permit-aurora/' },
+  { label: 'Deck Permits in Vaughan', href: '/guides/deck-permit-vaughan/' },
+];
+---
+
+<footer class="mt-20 border-t border-slate-200 bg-brand-950 text-slate-300">
+  <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      {/* NAP block. Renders from src/config/site.ts so it can never drift from
+          the LocalBusiness schema — matching NAP is a core local-ranking signal. */}
+      <p class="text-lg font-extrabold text-white">{SITE.name}</p>
+      <p class="mt-2 text-sm leading-relaxed">{SITE.tagline}</p>
+
+      <address class="mt-4 space-y-1 text-sm not-italic">
+        {
+          hasRealNAP ? (
+            <>
+              <p>
+                <a href={telHref} class="font-semibold text-accent-400 hover:text-accent-300">
+                  {SITE.phoneDisplay}
+                </a>
+              </p>
+              <p>
+                <a href={`mailto:${SITE.email}`} class="hover:text-white">
+                  {SITE.email}
+                </a>
+              </p>
+            </>
+          ) : (
+            <p class="text-slate-400">Contact details coming soon.</p>
+          )
+        }
+        <p class="text-slate-400">
+          Serving {SITE.address.locality}, {SITE.address.region} and {SITE.serviceAreaLabel}
+        </p>
+      </address>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wide text-white">Services</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        {services.map((item) => (
+          <li><a href={item.href} class="hover:text-white">{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wide text-white">Service Areas</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        {areas.map((item) => (
+          <li><a href={item.href} class="hover:text-white">{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wide text-white">Permit Guides</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        {guides.map((item) => (
+          <li><a href={item.href} class="hover:text-white">{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-page flex flex-col gap-2 py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} {SITE.legalName}. All rights reserved.</p>
+      <p>
+        Permit and bylaw information is provided as guidance only — always confirm
+        current requirements with your municipality.
+      </p>
+    </div>
+  </div>
+</footer>

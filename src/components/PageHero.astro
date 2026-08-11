@@ -1,0 +1,52 @@
+---
+/**
+ * Owns the single H1 for every page.
+ *
+ * Centralising it is what enforces the one-H1-per-page rule structurally rather
+ * than by convention — pages supply text, never their own heading level.
+ */
+interface Props {
+  h1: string;
+  lede?: string;
+  eyebrow?: string;
+  breadcrumbs?: { name: string; path: string }[];
+}
+
+const { h1, lede, eyebrow, breadcrumbs = [] } = Astro.props;
+---
+
+<section class="border-b border-slate-200 bg-gradient-to-b from-brand-50 to-white">
+  <div class="container-page py-10 sm:py-14">
+    {
+      breadcrumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" class="mb-5">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500">
+            {breadcrumbs.map((crumb) => (
+              <li class="flex items-center gap-2">
+                <a href={crumb.path} class="hover:text-brand-700 hover:underline">
+                  {crumb.name}
+                </a>
+                <span aria-hidden="true" class="text-slate-300">/</span>
+              </li>
+            ))}
+            <li aria-current="page" class="text-slate-700">{h1}</li>
+          </ol>
+        </nav>
+      )
+    }
+
+    {
+      eyebrow && (
+        <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-brand-600">
+          {eyebrow}
+        </p>
+      )
+    }
+
+    <h1 class="max-w-4xl text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+      {h1}
+    </h1>
+
+    {lede && <p class="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600 sm:text-xl">{lede}</p>}
+  </div>
+</section>

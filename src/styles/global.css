@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+/**
+ * Design tokens.
+ *
+ * Deep navy for authority + amber for action. The amber is reserved almost
+ * exclusively for CTAs so "the orange thing" reliably means "this books work" —
+ * a colour that means several things means nothing.
+ *
+ * No web fonts: a contractor site lives or dies on mobile LCP, and a system
+ * stack renders instantly with zero network cost and no layout shift.
+ */
+@theme {
+  --color-brand-50: #f1f6fb;
+  --color-brand-100: #dfebf6;
+  --color-brand-200: #c0d7ed;
+  --color-brand-300: #92badf;
+  --color-brand-400: #5d95cc;
+  --color-brand-500: #3a76b4;
+  --color-brand-600: #2c5c97;
+  --color-brand-700: #254a7b;
+  --color-brand-800: #223f66;
+  --color-brand-900: #16283f;
+  --color-brand-950: #0e1a2b;
+
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'Noto Sans', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-slate-700 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-balance font-bold tracking-tight text-brand-900;
+  }
+
+  /* Visible keyboard focus everywhere — a11y baseline, not decoration. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Tailwind v4 only lets @apply consume real utilities, never other custom
+     classes — so the shared button base is applied via a grouped selector
+     rather than `@apply btn` inside each variant. */
+  .btn,
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3
+      text-base font-semibold transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-accent-500 text-brand-950 hover:bg-accent-400;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-brand-200 bg-white text-brand-800 hover:border-brand-400;
+  }
+
+  /* Long-form body copy for guide and service pages. */
+  .prose-page {
+    @apply max-w-none text-lg leading-relaxed text-slate-700;
+  }
+  .prose-page p {
+    @apply mb-5;
+  }
+  .prose-page ul {
+    @apply mb-5 list-disc space-y-2 pl-6;
+  }
+  .prose-page ol {
+    @apply mb-5 list-decimal space-y-2 pl-6;
+  }
+  .prose-page a {
+    @apply font-medium text-brand-600 underline underline-offset-2 hover:text-brand-800;
+  }
+  .prose-page strong {
+    @apply font-semibold text-brand-900;
+  }
+}

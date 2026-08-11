@@ -1,0 +1,33 @@
+---
+title: 'General Contractor in Aurora, ON | Decks & Fences'
+h1: 'General Contractor in Aurora, ON'
+description: 'Decks, fences and renovations in Aurora, ON. Permits handled, footings below frost line, fixed written quotes. Serving Aurora and York Region.'
+city: 'Aurora'
+intro: 'We build decks, fences and outdoor structures for Aurora homeowners — from heritage properties near the Town Park to newer subdivisions in the north end. Every project is built to the Ontario Building Code and to the Town of Aurora’s own permit requirements, which we handle for you.'
+permitSummary: 'Aurora requires a building permit once a deck sits 2 ft (0.6 m) or more above finished grade. Below that height no permit is needed, but zoning setbacks to every property line still apply. Footings must reach a minimum depth of 1,200 mm, and two inspections are required — one before backfilling the piers and one on completion.'
+permitGuideSlug: 'deck-permit-aurora'
+neighbourhoods:
+  - 'Aurora Village'
+  - 'Aurora Estates'
+  - 'Bayview Wellington'
+  - 'Aurora Highlands'
+  - 'Stronach'
+  - 'Aurora Grove'
+  - 'Hills of St Andrew'
+nearby:
+  - 'Newmarket'
+  - 'Richmond Hill'
+  - 'King City'
+  - 'Vaughan'
+faqs:
+  - question: 'Do you serve all of Aurora?'
+    answer: 'Yes — from the older streets around Yonge and Wellington through to Bayview Wellington, Aurora Highlands, Stronach and the newer developments north of St John’s Sideroad.'
+  - question: 'Do you handle the permit application in Aurora?'
+    answer: 'Yes. We prepare the site plan and construction drawings, submit the application to the Town electronically, and book the two required inspections at the correct stages so nothing has to be uncovered again later.'
+  - question: 'Can you work on Aurora heritage properties?'
+    answer: 'Yes. Older properties in and around the heritage core need more care around grade, drainage and how new structures meet original building fabric, and some may carry additional review requirements. We check what applies to your address before quoting.'
+  - question: 'How long does an Aurora deck permit take?'
+    answer: 'The Town does not publish a fixed turnaround, and spring is consistently the busiest period. Plan for several weeks between submitting a complete application and receiving approval, and book earlier in the year if you want the deck finished for summer.'
+  - question: 'What does a deck cost in Aurora?'
+    answer: 'Ontario market rates run roughly $45–$65 per square foot installed for pressure-treated, $55–$80 for cedar and $65–$95 for composite. Height above grade, stairs, railing type and site access move the figure more than the decking material does. We give a fixed written price after a site visit.'
+---

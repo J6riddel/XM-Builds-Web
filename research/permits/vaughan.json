@@ -1,0 +1,62 @@
+{
+  "municipality": "City of Vaughan",
+  "province": "ON",
+  "topic": "deck-permit",
+  "verifiedDate": "2026-08-11",
+  "sources": [
+    {
+      "label": "City of Vaughan — Decks and Porches",
+      "url": "https://www.vaughan.ca/residential/building-and-construction/building-permits/building-permits-homes/decks-and-porches"
+    },
+    {
+      "label": "City of Vaughan — Building Permits",
+      "url": "https://www.vaughan.ca/residential/building-and-construction/building-permits"
+    }
+  ],
+  "permitRequired": {
+    "exemptionConditions": {
+      "statement": "A building permit is not required for a deck that meets ALL of the following: uncovered, maximum 18.6 m² (about 200 sq ft), not exceeding 0.6 m (about 23.6 in) above grade, and NOT attached to an existing structure.",
+      "maxArea": { "metric": "18.6 m²", "imperial": "approx. 200 sq ft" },
+      "maxHeight": { "metric": "0.6 m", "imperial": "approx. 23.6 in" },
+      "mustBeUncovered": true,
+      "mustBeUnattached": true
+    },
+    "alwaysRequired": {
+      "statement": "A building permit is required for any deck or porch attached to a building, regardless of its area or height above grade."
+    },
+    "notes": "This attached/unattached distinction is the single most misreported fact about Vaughan deck permits, and it is why third-party sources appear to contradict each other. Sources claiming 'a permit is required regardless of size' are describing ATTACHED decks; sources citing the 200 sq ft exemption are describing UNATTACHED ones. Both are correct about different cases. Even where a permit is not required, the deck must still comply with the Vaughan Zoning By-law.",
+    "unitCorrection": "Vaughan's own page renders the area threshold as '18.6 metres (about 200 square feet)'. 18.6 square metres equals roughly 200 sq ft, so the intended unit is square metres; we publish it as 18.6 m²."
+  },
+  "zoning": {
+    "setbacks": "Zoning requirements, including setbacks to property lines, apply to all decks and must be shown on the submitted site plan. Vaughan does not publish one universal setback figure — it varies by zone.",
+    "lotCoverage": "Not published on the decks page; governed by the applicable zoning by-law."
+  },
+  "application": {
+    "requiredDocuments": [
+      "PDF copy of construction drawings (foundation plan, plan view, elevations, sections)",
+      "Property survey or site plan showing distance to property lines",
+      "Lot grading permit from the City of Vaughan (if applicable)",
+      "Pre-engineered guard or railing details (if applicable)"
+    ],
+    "supportingForms": [
+      "Commonly Used Applicable Laws Form",
+      "Building Permit Applicant Authorization Form",
+      "Schedule 1: Designer Information Form"
+    ],
+    "fees": null,
+    "processingTimeline": null
+  },
+  "additionalApprovals": {
+    "trca": "Properties within a Toronto and Region Conservation Authority regulated area may require TRCA approval — see trca.ca.",
+    "heritage": "Properties subject to urban design or cultural heritage review may require additional approval."
+  },
+  "researchNotes": {
+    "conflictingPublishedData": [
+      { "source": "vaughan.ca (official)", "claim": "No permit if uncovered, ≤18.6 m² (~200 sq ft), ≤0.6 m above grade, unattached" },
+      { "source": "valentecadstudio.com", "claim": "Permit required over 10 m² (108 sq ft) and 0.6 m" },
+      { "source": "acadiadrafting.ca", "claim": "Permit required 'regardless of the size'" }
+    ],
+    "resolution": "The official page reconciles these: the exemption applies only to unattached, uncovered decks; attached decks always need a permit.",
+    "serpAsOf": "2026-08-10"
+  }
+}
