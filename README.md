@@ -13,8 +13,22 @@ updated as the project moves.
 Instead of fighting established firms head-on for "deck builder aurora", the site
 targets the research stage that comes 4–8 weeks earlier: **municipal deck permit
 rules**. Firecrawl research found that SERP is weak, high-intent, and largely
-uncontested — so permit guides capture the search, then hand the reader to a
-contractor who has visibly already done the homework.
+uncontested — so permit guides capture the search and earn trust, then point
+readers to the build work.
+
+The guides are a **free public resource, deliberately kept separate from what XM
+Builds sells.** The business designs and builds decks and fences; it does not
+process permits, and nothing on the site claims otherwise. Applications in Ontario
+are made by the property owner or their designer, and the municipality is the
+authority — the guides say so on every page. Publishing genuinely useful reference
+material that isn't a sales pitch is what makes it credible.
+
+**Two funnels, not one blended site.** Permit content lives entirely in `/guides/`.
+Commercial pages — home, services, service areas — are about footings, framing,
+materials and pricing, and carry no by-law sections. Guides circulate to each other
+to build topical authority around permits, then offer a single exit to the
+commercial side. Measured on the built HTML, every commercial page now sits at the
+bare header/footer baseline for permit terms, while a guide carries 82.
 
 ## What the research found
 
@@ -75,6 +89,18 @@ self-flag as stale.
 feeding the money pages, rather than a section inside city pages. It captures the
 search *and* supplies the genuinely per-city content that keeps location pages
 from reading as doorways.
+
+**Permits are reference material, not a service.** The site makes no claim that XM
+Builds handles permits. Each guide carries an "about these guides" note stating
+that applications are the owner's or designer's and the municipality is the
+authority. Marketing a service that isn't offered would undermine the exact
+credibility this content is meant to build.
+
+**`PermitBlock` is the only place figures appear.** The component takes `sourceUrl`
+and `verifiedDate` as required props and the collection schema makes them
+mandatory, so a permit number cannot render anywhere on the site without its
+source attached. Commercial pages don't restate figures at all — which also means
+there is only one place to update when a by-law changes.
 
 **No automated monitoring.** Firecrawl runs on demand only, by request.
 

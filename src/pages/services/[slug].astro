@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
 import TrustBar from '../../components/TrustBar.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -21,12 +22,9 @@ const { Content } = await render(service);
 
 const path = `/services/${service.id}/`;
 
-// Permit guides are the informational half of the hub-and-spoke: service pages
-// send research-stage visitors to them, and they send ready-to-hire visitors back.
-const guides = (await getCollection('guides')).filter(
-  (guide) => guide.data.relatedServiceSlug === service.id
-);
-
+// No permit-guide query here by design. The guides are a separate funnel that
+// earns its own traffic at /guides/ and converts from there; commercial pages
+// stay about the work rather than being built around by-law content.
 const locations = await getCollection('locations');
 ---
 
@@ -61,13 +59,11 @@ const locations = await getCollection('locations');
 
     {
       data.materials.length > 0 && (
-        <section aria-labelledby="materials" class="mt-14">
-          <h2 id="materials" class="text-2xl font-bold sm:text-3xl">
-            Materials we build with
-          </h2>
-          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+        <section aria-labelledby="materials" class="mt-16">
+          <SectionHeading id="materials" label="Specification" title="Materials we build with" />
+          <div class="mt-8 grid gap-px border border-slate-300 bg-slate-300 sm:grid-cols-2">
             {data.materials.map((material) => (
-              <div class="rounded-xl border border-slate-200 bg-white p-5">
+              <div class="bg-white p-6">
                 <h3 class="text-lg font-semibold text-brand-900">{material.name}</h3>
                 <p class="mt-2 leading-relaxed text-slate-600">{material.blurb}</p>
               </div>
@@ -79,21 +75,22 @@ const locations = await getCollection('locations');
 
     {
       data.process.length > 0 && (
-        <section aria-labelledby="process" class="mt-14">
-          <h2 id="process" class="text-2xl font-bold sm:text-3xl">How the work runs</h2>
-          <ol class="mt-6 space-y-5">
+        <section aria-labelledby="process" class="mt-16">
+          <SectionHeading id="process" label="Sequence" title="How the work runs" />
+          {/* Numbered because this genuinely is a sequence — footings cannot be
+              poured before the locates, and the inspection order is fixed. The
+              rule down the left is the spine those stages hang from. */}
+          <ol class="mt-10 max-w-3xl border-l border-slate-300">
             {data.process.map((item, i) => (
-              <li class="flex gap-4">
+              <li class="relative pb-10 pl-10 last:pb-0">
                 <span
                   aria-hidden="true"
-                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-800 text-sm font-bold text-white"
+                  class="absolute left-0 top-0 flex h-8 w-8 -translate-x-1/2 items-center justify-center border border-slate-300 bg-ground font-mono text-xs font-medium text-accent-700"
                 >
-                  {i + 1}
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-                <div>
-                  <h3 class="text-lg font-semibold text-brand-900">{item.step}</h3>
-                  <p class="mt-1 leading-relaxed text-slate-600">{item.detail}</p>
-                </div>
+                <h3 class="text-lg font-semibold leading-8 text-brand-900">{item.step}</h3>
+                <p class="mt-2 leading-relaxed text-slate-600">{item.detail}</p>
               </li>
             ))}
           </ol>
@@ -102,66 +99,42 @@ const locations = await getCollection('locations');
     }
 
     {
-      guides.length > 0 && (
-        <section aria-labelledby="permits" class="mt-14">
-          <h2 id="permits" class="text-2xl font-bold sm:text-3xl">
-            Permits — what your municipality requires
-          </h2>
-          <p class="mt-3 max-w-3xl text-lg text-slate-600">
-            Permit rules genuinely differ between municipalities, and most general
-            advice online flattens the differences. These guides set out the current
-            rules for each town, with the official source linked.
-          </p>
-          <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-            {guides.map((guide) => (
-              <li>
-                <a
-                  href={`/guides/${guide.id}/`}
-                  class="block h-full rounded-xl border border-brand-200 bg-brand-50 p-5 transition-colors hover:border-brand-400"
-                >
-                  <h3 class="text-lg font-semibold text-brand-900">
-                    Deck permits in {guide.data.city}
-                  </h3>
-                  <p class="mt-2 text-slate-600">{guide.data.quickAnswer.slice(0, 130)}…</p>
-                  <span class="mt-3 inline-block font-medium text-brand-600">
-                    Read the {guide.data.city} guide →
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
       data.costRows.length > 0 && (
-        <section aria-labelledby="cost" class="mt-14">
-          <h2 id="cost" class="text-2xl font-bold sm:text-3xl">
-            What it costs in {SITE.serviceAreaLabel}
-          </h2>
-          <div class="mt-6 overflow-x-auto">
-            <table class="w-full min-w-[32rem] border-collapse text-left">
+        <section aria-labelledby="cost" class="mt-16">
+          <SectionHeading
+            id="cost"
+            label="Indicative pricing"
+            title={`What it costs in ${SITE.serviceAreaLabel}`}
+          />
+          <div class="mt-8 overflow-x-auto border border-slate-300 bg-white">
+            <table class="w-full min-w-[36rem] border-collapse text-left">
               <thead>
-                <tr class="border-b-2 border-slate-300">
-                  <th scope="col" class="py-3 pr-4 font-semibold text-brand-900">Option</th>
-                  <th scope="col" class="py-3 pr-4 font-semibold text-brand-900">Typical range</th>
-                  <th scope="col" class="py-3 font-semibold text-brand-900">Notes</th>
+                <tr class="border-b border-slate-300 bg-slate-50">
+                  <th scope="col" class="label px-5 py-3.5">Option</th>
+                  <th scope="col" class="label px-5 py-3.5">Typical range</th>
+                  <th scope="col" class="label px-5 py-3.5">Notes</th>
                 </tr>
               </thead>
               <tbody>
                 {data.costRows.map((row) => (
-                  <tr class="border-b border-slate-200">
-                    <th scope="row" class="py-3 pr-4 font-medium text-slate-800">{row.label}</th>
-                    <td class="py-3 pr-4 font-semibold text-brand-800">{row.range}</td>
-                    <td class="py-3 text-slate-600">{row.note}</td>
+                  <tr class="border-b border-slate-200 last:border-b-0">
+                    <th scope="row" class="px-5 py-4 align-top font-medium text-brand-900">
+                      {row.label}
+                    </th>
+                    {/* Mono keeps the dollar figures in one optical column. */}
+                    <td class="whitespace-nowrap px-5 py-4 align-top font-mono text-sm font-medium tracking-tight text-accent-700">
+                      {row.range}
+                    </td>
+                    <td class="px-5 py-4 align-top text-sm leading-relaxed text-slate-600">
+                      {row.note}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           {data.costCaveat && (
-            <p class="mt-4 rounded-lg bg-slate-50 p-4 text-sm leading-relaxed text-slate-600">
+            <p class="mt-5 max-w-[68ch] border-l-2 border-accent-600 bg-white py-3 pl-5 text-sm leading-relaxed text-slate-600">
               {data.costCaveat}
             </p>
           )}
@@ -169,15 +142,15 @@ const locations = await getCollection('locations');
       )
     }
 
-    <section aria-labelledby="areas" class="mt-14">
-      <h2 id="areas" class="text-2xl font-bold sm:text-3xl">Areas we serve</h2>
-      <ul class="mt-5 flex flex-wrap gap-2">
+    <section aria-labelledby="areas" class="mt-16">
+      <SectionHeading id="areas" label="Coverage" title="Areas we serve" />
+      <ul class="mt-8 flex flex-wrap gap-px bg-slate-300">
         {
           locations.map((location) => (
             <li>
               <a
                 href={`/service-areas/${location.id}/`}
-                class="inline-block rounded-full border border-slate-300 px-4 py-1.5 text-sm font-medium text-slate-700 hover:border-brand-400 hover:text-brand-700"
+                class="block bg-white px-5 py-3 font-medium text-brand-900 transition-colors duration-150 hover:bg-brand-900 hover:text-white"
               >
                 {location.data.city}
               </a>
@@ -185,7 +158,7 @@ const locations = await getCollection('locations');
           ))
         }
       </ul>
-      <p class="mt-4 text-slate-600">
+      <p class="mt-5 max-w-[62ch] text-slate-600">
         We also work throughout {SITE.serviceAreaLabel} — ask if your town is not listed.
       </p>
     </section>

@@ -1,0 +1,44 @@
+---
+/**
+ * The drawing-sheet section header: mono label, heading, hairline rule.
+ *
+ * Centralised for the same reason PageHero owns the H1 — heading level is a
+ * prop with a default of h2, so pages can't quietly introduce a level skip.
+ * The rule underneath is structural, marking where one section ends and the
+ * next begins, rather than decoration.
+ */
+interface Props {
+  title: string;
+  label?: string;
+  id?: string;
+  as?: 'h2' | 'h3';
+  invert?: boolean;
+  /** 'lg' is the home page's section scale; interior pages sit a step below it. */
+  size?: 'md' | 'lg';
+  class?: string;
+}
+
+const {
+  title,
+  label,
+  id,
+  as = 'h2',
+  invert = false,
+  size = 'md',
+  class: className = '',
+} = Astro.props;
+const Heading = as;
+
+const sizeClass = size === 'lg' ? 'text-display-sm' : 'text-2xl sm:text-3xl';
+---
+
+<div class={className}>
+  {label && <p class={`label ${invert ? 'label-invert' : 'label-accent'}`}>{label}</p>}
+  <Heading
+    id={id}
+    class={`mt-2 font-semibold tracking-tight ${sizeClass} ${invert ? 'text-white' : ''}`}
+  >
+    {title}
+  </Heading>
+  <div class={`section-rule ${invert ? 'section-rule-invert' : ''}`} aria-hidden="true"></div>
+</div>

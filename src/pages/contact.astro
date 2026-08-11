@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { SITE, telHref, hasRealNAP } from '../config/site';
 
@@ -33,49 +34,60 @@ for (const slot of SITE.openingHours) {
       </div>
 
       <aside class="lg:col-span-2">
-        <h2 class="text-2xl font-bold">Get in touch</h2>
+        <SectionHeading title="Get in touch" label="Direct" />
 
-        <address class="mt-5 space-y-4 not-italic">
+        <address class="mt-8 space-y-5 not-italic">
           {
             hasRealNAP ? (
               <>
                 <div>
-                  <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Phone</p>
-                  <a href={telHref} class="text-lg font-bold text-brand-700 hover:text-brand-500">
+                  <p class="label">Phone</p>
+                  <a
+                    href={telHref}
+                    class="mt-1 block font-mono text-lg font-medium tracking-tight text-brand-900 hover:text-accent-700"
+                  >
                     {SITE.phoneDisplay}
                   </a>
                 </div>
                 <div>
-                  <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Email</p>
-                  <a href={`mailto:${SITE.email}`} class="text-brand-700 hover:text-brand-500">
+                  <p class="label">Email</p>
+                  <a
+                    href={`mailto:${SITE.email}`}
+                    class="mt-1 block text-brand-700 underline decoration-accent-500 underline-offset-[3px] hover:text-accent-700"
+                  >
                     {SITE.email}
                   </a>
                 </div>
               </>
             ) : (
-              <p class="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
-                <strong class="font-semibold">Setup needed:</strong> add the business
-                phone and email to <code class="font-mono">src/config/site.ts</code>.
+              /* Deliberately a build-time notice, not a customer-facing message —
+                 it stays visible until src/config/site.ts holds the real NAP. */
+              <p class="border-l-2 border-accent-600 bg-white py-3 pl-5 text-sm leading-relaxed text-slate-700">
+                <strong class="font-semibold text-brand-900">Setup needed:</strong> add the
+                business phone and email to{' '}
+                <code class="font-mono text-[0.9em] text-accent-700">src/config/site.ts</code>.
               </p>
             )
           }
 
           <div>
-            <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">
-              Service area
+            <p class="label">Service area</p>
+            <p class="mt-1 font-medium text-brand-900">{SITE.serviceAreaLabel}</p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {SITE.serviceAreas.join(' · ')}
             </p>
-            <p class="text-slate-700">{SITE.serviceAreaLabel}</p>
-            <p class="mt-1 text-sm text-slate-600">{SITE.serviceAreas.join(' · ')}</p>
           </div>
         </address>
 
-        <h2 class="mt-10 text-2xl font-bold">Hours</h2>
-        <dl class="mt-4 divide-y divide-slate-200 border-y border-slate-200 text-sm">
+        <SectionHeading title="Hours" label="Availability" class="mt-12" />
+        <dl class="mt-6 border-b border-slate-200 text-sm">
           {
             days.map((day) => (
-              <div class="flex items-center justify-between py-2.5">
-                <dt class="font-medium text-slate-700">{day}</dt>
-                <dd class="text-slate-600">{hoursByDay.get(day) ?? 'Closed'}</dd>
+              <div class="flex items-center justify-between border-t border-slate-200 py-3">
+                <dt class="font-medium text-brand-900">{day}</dt>
+                <dd class="font-mono tracking-tight text-slate-600">
+                  {hoursByDay.get(day) ?? 'Closed'}
+                </dd>
               </div>
             ))
           }

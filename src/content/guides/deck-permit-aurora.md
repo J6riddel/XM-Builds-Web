@@ -89,8 +89,13 @@ fix that is not a rebuild.
 This is also why the first inspection happens *before* backfilling. If you cover
 the piers early, they may have to be dug back out.
 
-## Build without the surprises
+## About this guide
 
-We prepare the site plan and construction drawings, submit the application, and
-book the inspections at the right stages — so the deck gets built once, and the
-paperwork exists when you eventually sell the house.
+We publish this because the information is genuinely hard to find and often
+wrong, not because we process permits. Applications in Ontario are made by the
+property owner or their designer, and the Town of Aurora is the authority on what
+your specific property requires.
+
+If you are planning the build itself, that is what we do — see
+[custom decks](/services/custom-decks/) or
+[what we do in Aurora](/service-areas/aurora/).

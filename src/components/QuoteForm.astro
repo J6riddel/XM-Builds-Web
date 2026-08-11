@@ -11,42 +11,44 @@ import { SITE, telHref, hasRealNAP } from '../config/site';
 
 const hasEndpoint = Boolean(SITE.formEndpoint);
 const fieldClass =
-  'mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200';
+  'mt-1.5 w-full border border-slate-300 bg-white px-3 py-2.5 text-base text-brand-900 placeholder:text-slate-500 focus:border-brand-900 focus:outline-none';
 ---
 
-<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-  <h2 class="text-2xl font-bold">Request a free estimate</h2>
-  <p class="mt-2 text-slate-600">
+<div class="border border-slate-300 bg-white p-6 sm:p-8">
+  <p class="label label-accent">Free estimate</p>
+  <h2 class="mt-2 text-2xl font-semibold tracking-tight">Request a quote</h2>
+  <div class="section-rule" aria-hidden="true"></div>
+  <p class="mt-4 leading-relaxed text-slate-600">
     Tell us about your project and we'll get back to you with next steps.
   </p>
 
   {
     hasEndpoint ? (
-      <form action={SITE.formEndpoint} method="POST" class="mt-6 space-y-4">
-        <div class="grid gap-4 sm:grid-cols-2">
+      <form action={SITE.formEndpoint} method="POST" class="mt-7 space-y-5">
+        <div class="grid gap-5 sm:grid-cols-2">
           <div>
-            <label for="name" class="text-sm font-medium text-slate-700">
-              Name <span class="text-red-600">*</span>
+            <label for="name" class="label">
+              Name <span class="text-accent-600">*</span>
             </label>
             <input id="name" name="name" type="text" required autocomplete="name" class={fieldClass} />
           </div>
           <div>
-            <label for="phone" class="text-sm font-medium text-slate-700">
-              Phone <span class="text-red-600">*</span>
+            <label for="phone" class="label">
+              Phone <span class="text-accent-600">*</span>
             </label>
             <input id="phone" name="phone" type="tel" required autocomplete="tel" class={fieldClass} />
           </div>
         </div>
 
         <div>
-          <label for="email" class="text-sm font-medium text-slate-700">
-            Email <span class="text-red-600">*</span>
+          <label for="email" class="label">
+            Email <span class="text-accent-600">*</span>
           </label>
           <input id="email" name="email" type="email" required autocomplete="email" class={fieldClass} />
         </div>
 
         <div>
-          <label for="city" class="text-sm font-medium text-slate-700">Town or city</label>
+          <label for="city" class="label">Town or city</label>
           <select id="city" name="city" class={fieldClass}>
             <option value="">Select…</option>
             {SITE.serviceAreas.map((city) => <option value={city}>{city}</option>)}
@@ -55,8 +57,8 @@ const fieldClass =
         </div>
 
         <div>
-          <label for="project" class="text-sm font-medium text-slate-700">
-            Project details <span class="text-red-600">*</span>
+          <label for="project" class="label">
+            Project details <span class="text-accent-600">*</span>
           </label>
           <textarea id="project" name="project" rows="4" required class={fieldClass} />
         </div>
@@ -69,28 +71,33 @@ const fieldClass =
 
         <button type="submit" class="btn-primary w-full">Send my request</button>
 
-        <p class="text-xs text-slate-500">
+        <p class="text-xs leading-relaxed text-slate-600">
           We use your details only to respond to this enquiry.
         </p>
       </form>
     ) : (
-      <div class="mt-6 space-y-4">
-        <p class="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          <strong class="font-semibold">Setup needed:</strong> add a Web3Forms or
-          Formspree endpoint to <code class="font-mono">SITE.formEndpoint</code> in
-          <code class="font-mono">src/config/site.ts</code> to enable this form.
-          GitHub Pages cannot process submissions on its own.
+      <div class="mt-7 space-y-5">
+        <p class="border-l-2 border-accent-600 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700">
+          <strong class="font-semibold text-brand-900">Setup needed:</strong> add a
+          Web3Forms or Formspree endpoint to{' '}
+          <code class="font-mono text-[0.8em]">SITE.formEndpoint</code> in{' '}
+          <code class="font-mono text-[0.8em]">src/config/site.ts</code> to enable this
+          form. GitHub Pages cannot process submissions on its own.
         </p>
 
         {hasRealNAP ? (
           <div class="flex flex-col gap-3 sm:flex-row">
-            <a href={`mailto:${SITE.email}`} class="btn-primary flex-1">Email us</a>
-            <a href={telHref} class="btn-secondary flex-1">Call {SITE.phoneDisplay}</a>
+            <a href={`mailto:${SITE.email}`} class="btn-primary flex-1">
+              Email us
+            </a>
+            <a href={telHref} class="btn-secondary flex-1 font-mono tracking-tight">
+              {SITE.phoneDisplay}
+            </a>
           </div>
         ) : (
           <p class="text-sm text-slate-600">
-            Contact details are still being set up in
-            <code class="font-mono">src/config/site.ts</code>.
+            Contact details are still being set up in{' '}
+            <code class="font-mono text-[0.8em]">src/config/site.ts</code>.
           </p>
         )}
       </div>

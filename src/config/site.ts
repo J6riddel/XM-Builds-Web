@@ -22,9 +22,9 @@ export const SITE = {
   // ---------------------------------------------------------------------------
   // NAP — Name, Address, Phone. Must match the Google Business Profile exactly.
   // ---------------------------------------------------------------------------
-  phone: '+1-000-000-0000', // PLACEHOLDER
-  phoneDisplay: '(000) 000-0000', // PLACEHOLDER
-  email: 'info@xmbuilds.com', // PLACEHOLDER
+  phone: '+1-437-545-0470',
+  phoneDisplay: '(437) 545-0470',
+  email: 'xavier@xmbuilds.com',
 
   /**
    * Most contractors are a "service area business" with no storefront visitors.
@@ -115,5 +115,12 @@ export const SITE = {
 /** Digits-only phone for `tel:` links. */
 export const telHref = `tel:${SITE.phone.replace(/[^+\d]/g, '')}`;
 
-/** True when enough real business data exists to publish trustworthy schema. */
-export const hasRealNAP = !SITE.phone.includes('000');
+/**
+ * True when enough real business data exists to publish trustworthy schema.
+ *
+ * Compares against the exact placeholder rather than sniffing for '000' — a
+ * legitimate number like 437-545-1000 contains '000' and would have silently
+ * hidden the phone number across the entire site.
+ */
+const PLACEHOLDER_PHONE = '+1-000-000-0000';
+export const hasRealNAP = SITE.phone !== PLACEHOLDER_PHONE && SITE.phone.length > 0;

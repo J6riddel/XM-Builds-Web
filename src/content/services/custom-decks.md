@@ -1,9 +1,9 @@
 ---
 title: 'Custom Deck Builders in York Region | XM Builds'
 h1: 'Custom Deck Builders in York Region & the GTA'
-description: 'Custom decks built to the Ontario Building Code across Aurora, Vaughan and York Region. Permits handled, footings below frost line, written quotes.'
+description: 'Custom decks built to the Ontario Building Code across Aurora, Vaughan and York Region. Footings set below the frost line and fixed written quotes.'
 shortName: 'Custom Decks'
-summary: 'Pressure-treated, cedar, composite and PVC decks designed for Ontario winters — with the permit work handled for you.'
+summary: 'Pressure-treated, cedar, composite and PVC decks designed and built for Ontario winters.'
 order: 10
 materials:
   - name: 'Pressure-treated wood'
@@ -16,15 +16,13 @@ materials:
     blurb: 'Fully synthetic, the lightest maintenance load and the best moisture resistance of the four. The premium option, and a common choice around pools.'
 process:
   - step: 'Site visit and measure'
-    detail: 'We walk the yard, check grade and drainage, look at where the frost line and any easements fall, and talk through how you actually want to use the space.'
+    detail: 'We walk the yard, check grade and drainage, look at where the frost line falls and how the deck will meet the house, and talk through how you actually want to use the space.'
   - step: 'Design and written quote'
     detail: 'A layout with materials, dimensions and a fixed written price. No verbal numbers, and no allowances that quietly balloon later.'
-  - step: 'Permit drawings and application'
-    detail: 'Where a permit is needed we prepare the site plan and construction drawings and handle the municipal application on your behalf.'
   - step: 'Footings and framing'
-    detail: 'Footings go below the frost line so the deck does not heave after its first winter. Framing is inspected before anything is closed in.'
-  - step: 'Decking, railings and final inspection'
-    detail: 'Surface, guards and stairs installed to code, then the final municipal inspection and a clean site handover.'
+    detail: 'Footings go below the frost line so the deck does not heave after its first winter. Framing is sized for the span it actually has to carry.'
+  - step: 'Decking, railings and finish'
+    detail: 'Surface, guards and stairs installed to the Ontario Building Code, then a clean site handover.'
 costRows:
   - label: 'Pressure-treated'
     range: '$45 – $65 / sq ft'
@@ -40,16 +38,16 @@ costRows:
     note: 'Varies widely with height, stairs, railings and site access.'
 costCaveat: 'These are Ontario market ranges collected from published 2026 contractor and industry pricing, not a quote. Height above grade, stair runs, railing type and how hard the yard is to reach move the number more than the decking material does. We give a fixed written price after seeing the site.'
 faqs:
-  - question: 'Do I need a permit to build a deck?'
-    answer: 'It depends on your municipality and how the deck is built. In Aurora, a permit is required once the deck sits 2 ft (0.6 m) or more above grade. In Vaughan, an uncovered deck can be exempt if it is under 18.6 m² (about 200 sq ft), under 0.6 m above grade and not attached to the house — but any deck attached to the building needs a permit regardless of size. We confirm the rules for your address and handle the application.'
+  - question: 'What actually drives the cost of a deck?'
+    answer: 'Height above grade, stair runs, railing type and site access — usually more than the decking material does. A raised deck needs more structure underneath, stairs are costly per step, and a yard a machine cannot reach means digging by hand. We price after a site visit and the figure is fixed, not an estimate that drifts.'
   - question: 'How deep do deck footings need to be?'
     answer: 'Below the frost line, so the deck does not lift and tilt after the first hard winter. Aurora publishes a 1,200 mm minimum depth in its deck construction guide. Skipping this is the single most common reason older decks pull away from the house.'
   - question: 'How long does a deck take to build?'
-    answer: 'Most residential decks take one to two weeks of site work once materials are on hand. The longer variable is the permit: budget several weeks between application and approval, and more in spring when every municipality is at its busiest.'
+    answer: 'Most residential decks take one to two weeks of site work once materials are on hand. Spring is the busiest stretch across the whole trade, so the wait for a start date is usually longer than the build itself — booking over winter is how you get the deck finished for early summer.'
   - question: 'Is composite decking worth the extra cost?'
     answer: 'It depends on how you value maintenance. Composite and PVC cost more up front but do not need sanding and re-staining every few seasons, which matters in a freeze-thaw climate. Pressure-treated is still the better value if you do not mind the upkeep.'
   - question: 'When is the best time of year to build a deck in Ontario?'
-    answer: 'Late spring through fall is the main season, but booking in winter for an early-spring start usually means shorter permit queues and better scheduling. Footings can be dug in cold weather; it is frozen ground and heavy snow that cause delays.'
+    answer: 'Late spring through fall is the main season, but planning over winter for an early-spring start generally means better scheduling. Footings can be dug in cold weather; it is frozen ground and heavy snow that cause delays.'
 ---
 
 ## Decks built for Ontario winters, not for photographs
@@ -65,7 +63,15 @@ the structure underneath is the part we are not willing to compromise on.
 ## Where we build
 
 We build decks across **Aurora, Vaughan, Newmarket, Richmond Hill, Markham,
-King City and the surrounding York Region communities**. Each municipality
-applies its own permit thresholds and zoning setbacks, and they genuinely differ
-— which is why we publish a plain-language guide for each one rather than a
-single vague page.
+King City and the surrounding York Region communities**.
+
+## What moves the price
+
+Homeowners usually assume the decking material is the big lever. It rarely is.
+Height above grade decides how much structure sits underneath, stair runs are
+expensive per step, and railings can account for a surprising share of the total
+on a small deck. A tight side yard that a mini-excavator cannot reach turns a
+half-day of digging into two days by hand.
+
+That is why we price after seeing the site rather than over the phone, and why
+the number you get is fixed rather than an estimate that drifts.

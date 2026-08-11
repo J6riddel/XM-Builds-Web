@@ -50,9 +50,11 @@ const locations = defineCollection({
     /** Genuinely local detail — the thing that stops a city page being a doorway. */
     neighbourhoods: z.array(z.string()).default([]),
     intro: z.string(),
-    /** One-paragraph permit summary; the full detail lives in the linked guide. */
-    permitSummary: z.string().optional(),
-    permitGuideSlug: z.string().optional(),
+    /**
+     * No permit fields here by design. By-law content is a separate funnel that
+     * lives entirely in the `guides` collection — city pages stay about the work
+     * rather than restating requirements.
+     */
     nearby: z.array(z.string()).default([]),
     faqs: faqSchema.default([]),
   }),

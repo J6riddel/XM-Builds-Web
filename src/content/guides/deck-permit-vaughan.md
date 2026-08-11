@@ -93,8 +93,13 @@ require conservation authority sign-off, and properties under cultural heritage
 review can require additional approval. Both are worth checking before you order
 materials, because they move timelines far more than the permit does.
 
-## We handle the application
+## About this guide
 
-We confirm which of the four conditions your project actually meets, prepare the
-survey-based site plan and construction drawings, and submit the application — so
-you are not relying on a blog post that describes somebody else's deck.
+We publish this because the information is genuinely hard to find and often
+wrong, not because we process permits. Applications in Ontario are made by the
+property owner or their designer, and the City of Vaughan is the authority on
+what your specific property requires.
+
+If you are planning the build itself, that is what we do — see
+[custom decks](/services/custom-decks/) or
+[what we do in Vaughan](/service-areas/vaughan/).

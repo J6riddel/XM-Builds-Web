@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
 import TrustBar from '../../components/TrustBar.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -21,10 +22,6 @@ const path = `/service-areas/${location.id}/`;
 const services = (await getCollection('services')).sort(
   (a, b) => a.data.order - b.data.order
 );
-
-const permitGuide = data.permitGuideSlug
-  ? (await getCollection('guides')).find((g) => g.id === data.permitGuideSlug)
-  : undefined;
 
 const allLocations = await getCollection('locations');
 const nearbyPages = allLocations.filter(
@@ -54,17 +51,15 @@ const breadcrumbs = [
 
   <div class="container-page py-12">
     <section aria-labelledby="services" class="max-w-3xl">
-      <h2 id="services" class="text-2xl font-bold sm:text-3xl">
-        What we build in {data.city}
-      </h2>
-      <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <SectionHeading id="services" label="Services" title={`What we build in ${data.city}`} />
+      <div class="mt-8 grid gap-px border border-slate-300 bg-slate-300 sm:grid-cols-2">
         {
           services.map((service) => (
             <a
               href={`/services/${service.id}/`}
-              class="block rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-brand-400"
+              class="group flex flex-col bg-white p-6 transition-colors duration-150 hover:bg-slate-50"
             >
-              <h3 class="text-lg font-semibold text-brand-900">
+              <h3 class="text-lg font-semibold text-brand-900 group-hover:underline group-hover:decoration-accent-600 group-hover:decoration-2 group-hover:underline-offset-4">
                 {service.data.shortName} in {data.city}
               </h3>
               <p class="mt-2 leading-relaxed text-slate-600">{service.data.summary}</p>
@@ -75,54 +70,15 @@ const breadcrumbs = [
     </section>
 
     {
-      /* The genuinely city-specific section. This — plus the neighbourhood list
-         below — is what separates a real location page from a doorway page: it
-         could not be copied onto another town's page and still be correct. */
-      data.permitSummary && (
-        <section aria-labelledby="permits" class="mt-14 max-w-3xl">
-          <h2 id="permits" class="text-2xl font-bold sm:text-3xl">
-            {data.city} permit and by-law requirements
-          </h2>
-          <p class="mt-4 text-lg leading-relaxed text-slate-700">{data.permitSummary}</p>
-          {permitGuide && (
-            <a
-              href={`/guides/${permitGuide.id}/`}
-              class="mt-5 inline-block font-semibold text-brand-600 underline underline-offset-2 hover:text-brand-800"
-            >
-              Read the full {data.city} deck permit guide →
-            </a>
-          )}
-        </section>
-      )
-    }
-
-    {
-      data.neighbourhoods.length > 0 && (
-        <section aria-labelledby="neighbourhoods" class="mt-14 max-w-3xl">
-          <h2 id="neighbourhoods" class="text-2xl font-bold sm:text-3xl">
-            Neighbourhoods we serve in {data.city}
-          </h2>
-          <ul class="mt-5 flex flex-wrap gap-2">
-            {data.neighbourhoods.map((hood) => (
-              <li class="rounded-full bg-slate-100 px-4 py-1.5 text-sm font-medium text-slate-700">
-                {hood}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
       nearbyPages.length > 0 && (
-        <section aria-labelledby="nearby" class="mt-14 max-w-3xl">
-          <h2 id="nearby" class="text-2xl font-bold sm:text-3xl">Nearby areas</h2>
-          <ul class="mt-5 flex flex-wrap gap-2">
+        <section aria-labelledby="nearby" class="mt-16 max-w-3xl">
+          <SectionHeading id="nearby" label="Adjacent" title="Nearby areas" />
+          <ul class="mt-8 flex flex-wrap gap-px bg-slate-300">
             {nearbyPages.map((near) => (
               <li>
                 <a
                   href={`/service-areas/${near.id}/`}
-                  class="inline-block rounded-full border border-slate-300 px-4 py-1.5 text-sm font-medium text-slate-700 hover:border-brand-400 hover:text-brand-700"
+                  class="block bg-white px-5 py-3 text-sm font-medium text-brand-900 transition-colors duration-150 hover:bg-brand-900 hover:text-white"
                 >
                   {near.data.city}
                 </a>

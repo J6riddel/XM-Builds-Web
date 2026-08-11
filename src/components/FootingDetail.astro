@@ -1,0 +1,100 @@
+---
+/**
+ * Typical deck footing, drawn in section.
+ *
+ * The hero needs to make the argument the business actually rests on, and the
+ * business has no photography yet. It also happens that the decisive part of a
+ * deck is invisible once the job is finished — footing depth, and whether it
+ * clears the frost line. A photograph could not show that even if we had one.
+ *
+ * So the hero shows the section instead. It is drawn rather than shot, so it
+ * needs no assets, it is the one thing on the page a competitor's stock photo
+ * cannot answer, and the figure it is dimensioned to (1,200 mm) is the Town of
+ * Aurora's own published minimum, cited beneath the drawing.
+ *
+ * Hand-authored SVG rather than canvas: this is a technical drawing of straight
+ * lines that has to stay crisp, selectable and screen-reader-labelled.
+ */
+interface Props {
+  class?: string;
+  /**
+   * The dimension the drawing is labelled with. A prop rather than a constant
+   * because municipalities publish different minimums (and some, like Vaughan,
+   * publish none) — the drawing must never state a figure its page cannot cite.
+   */
+  depth?: string;
+}
+
+const { class: className, depth = '1,200 mm' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 420 440"
+  role="img"
+  aria-labelledby="footing-title footing-desc"
+  class:list={['h-auto w-full', className]}
+>
+  <title id="footing-title">Cross-section of a typical deck footing</title>
+  <desc id="footing-desc">
+    A deck frame sits on a post over a concrete pier. The pier extends {depth}
+    below finished grade, passing well below the marked frost line, and widens
+    into a spread footing at its base.
+  </desc>
+
+  <defs>
+    <pattern id="soil" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="9" class="stroke-slate-300" stroke-width="1"></line>
+    </pattern>
+  </defs>
+
+  <!-- Ground mass. Drawn first so the pier reads as cut into it. -->
+  <rect x="0" y="210" width="420" height="230" fill="url(#soil)"></rect>
+
+  <!-- Frost line: the whole point of the drawing, so it gets the accent. -->
+  <line
+    x1="14" y1="292" x2="406" y2="292"
+    class="stroke-accent-600" stroke-width="1.5" stroke-dasharray="7 5"></line>
+  <text x="406" y="285" text-anchor="end" font-size="11"
+    class="fill-accent-700 font-mono font-medium tracking-[0.14em]">FROST LINE</text>
+
+  <g class="stroke-brand-900" stroke-width="1.5" stroke-linejoin="round">
+    <!-- Decking -->
+    <rect x="140" y="40" width="266" height="11" class="fill-white stroke-brand-900"></rect>
+    <!-- Joists, seen end-on -->
+    <rect x="150" y="51" width="246" height="28" class="fill-brand-50 stroke-brand-900"></rect>
+    <line x1="186" y1="51" x2="186" y2="79"></line>
+    <line x1="232" y1="51" x2="232" y2="79"></line>
+    <line x1="278" y1="51" x2="278" y2="79"></line>
+    <line x1="324" y1="51" x2="324" y2="79"></line>
+    <line x1="370" y1="51" x2="370" y2="79"></line>
+    <!-- Beam -->
+    <rect x="176" y="79" width="188" height="24" class="fill-white stroke-brand-900"></rect>
+    <!-- Post -->
+    <rect x="248" y="103" width="36" height="95" class="fill-brand-50 stroke-brand-900"></rect>
+    <!-- Galvanised post saddle -->
+    <rect x="241" y="198" width="50" height="9" class="fill-slate-300 stroke-brand-900"></rect>
+  </g>
+
+  <!-- Finished grade -->
+  <line x1="14" y1="210" x2="406" y2="210" class="stroke-brand-900" stroke-width="2"></line>
+  <text x="14" y="203" font-size="11"
+    class="fill-slate-600 font-mono font-medium tracking-[0.14em]">GRADE</text>
+
+  <!-- Pier and spread footing -->
+  <path
+    d="M246 207 L286 207 L286 352 L302 352 L302 380 L230 380 L230 352 L246 352 Z"
+    class="fill-slate-200 stroke-brand-900" stroke-width="1.5" stroke-linejoin="round"></path>
+
+  <!-- Dimension: grade to underside of footing. Cedar is reserved for CTAs and
+       for dimension leaders — both are "this is the point" marks. -->
+  <g class="stroke-accent-600" stroke-width="1.25">
+    <line x1="95" y1="210" x2="95" y2="380"></line>
+    <line x1="88" y1="216" x2="102" y2="204"></line>
+    <line x1="88" y1="386" x2="102" y2="374"></line>
+    <line x1="95" y1="380" x2="230" y2="380" stroke-dasharray="4 4" stroke-width="1"></line>
+  </g>
+  <text x="110" y="290" font-size="17"
+    class="fill-brand-900 font-mono font-medium tracking-tight">{depth}</text>
+  <text x="110" y="308" font-size="11"
+    class="fill-slate-600 font-mono font-medium tracking-[0.14em]">MIN. DEPTH</text>
+</svg>

@@ -24,43 +24,64 @@ const breadcrumbs = [{ name: 'Home', path: '/' }];
     breadcrumbs={breadcrumbs}
   />
 
-  <div class="container-page py-12">
-    <div class="grid gap-6 sm:grid-cols-2">
+  <div class="container-page py-14">
+    <ul class="grid gap-px border border-slate-300 bg-slate-300 sm:grid-cols-2">
       {
         guides.map((guide) => (
-          <a
-            href={`/guides/${guide.id}/`}
-            class="block rounded-xl border border-brand-200 bg-brand-50 p-6 transition-colors hover:border-brand-400"
-          >
-            <h2 class="text-xl font-semibold text-brand-900">
-              Deck permits in {guide.data.city}
-            </h2>
-            <p class="mt-2 leading-relaxed text-slate-600">{guide.data.description}</p>
-            <p class="mt-3 text-sm text-slate-500">
-              Verified{' '}
-              <time datetime={guide.data.verifiedDate.toISOString().slice(0, 10)}>
-                {guide.data.verifiedDate.toLocaleDateString('en-CA', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </time>
-            </p>
-          </a>
+          <li class="flex">
+            <a
+              href={`/guides/${guide.id}/`}
+              class="group flex w-full flex-col bg-brand-50 p-6 transition-colors duration-150 hover:bg-brand-100 sm:p-7"
+            >
+              <h2 class="text-xl font-semibold text-brand-900 group-hover:underline group-hover:decoration-accent-600 group-hover:decoration-2 group-hover:underline-offset-4">
+                Deck permits in {guide.data.city}
+              </h2>
+              <p class="mt-3 leading-relaxed text-slate-600">{guide.data.description}</p>
+
+              <dl class="mt-auto flex flex-wrap gap-x-10 gap-y-3 border-t border-brand-200 pt-5">
+                <div>
+                  <dt class="label">Verified</dt>
+                  <dd class="mt-1 font-mono text-sm font-medium text-brand-900">
+                    <time datetime={guide.data.verifiedDate.toISOString().slice(0, 10)}>
+                      {guide.data.verifiedDate.toLocaleDateString('en-CA', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric',
+                      })}
+                    </time>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="label">Figures cited</dt>
+                  <dd class="mt-1 font-mono text-sm font-medium text-brand-900">
+                    {guide.data.facts.length}
+                  </dd>
+                </div>
+              </dl>
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
 
-    <p class="mt-8 max-w-3xl rounded-lg bg-slate-50 p-4 text-sm leading-relaxed text-slate-600">
-      These guides are provided as general information, not legal advice. By-laws
-      and fees change — always confirm current requirements with your municipality
-      before starting work.
-    </p>
+    <div class="mt-10 max-w-[68ch] border-l-2 border-slate-300 py-1 pl-6 text-sm leading-relaxed text-slate-600">
+      <h2 class="label">About these guides</h2>
+      <p class="mt-3">
+        We publish these as a free public resource because the information is hard
+        to find and frequently wrong elsewhere — not as a service we offer. They
+        are general information, not legal advice.
+      </p>
+      <p class="mt-2">
+        Permit applications in Ontario are made by the property owner or their
+        designer. By-laws and fees change, so always confirm current requirements
+        directly with your municipality before starting work.
+      </p>
+    </div>
 
     <CtaBand
       headingId="cta"
-      heading="Rather we just handled it?"
-      body="We prepare the drawings, submit the application and book the inspections as part of the build."
+      heading="Planning the build itself?"
+      body="We design and build decks and fences across York Region — built to the Ontario Building Code with a fixed written price."
     />
   </div>
 </BaseLayout>

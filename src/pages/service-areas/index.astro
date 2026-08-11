@@ -2,11 +2,17 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SITE } from '../../config/site';
 
 const locations = await getCollection('locations');
 const breadcrumbs = [{ name: 'Home', path: '/' }];
+
+/** Towns genuinely served that don't have a page yet — named, not hidden. */
+const unlistedAreas = SITE.serviceAreas.filter(
+  (area) => !locations.some((location) => location.data.city === area)
+);
 ---
 
 <BaseLayout
@@ -22,38 +28,39 @@ const breadcrumbs = [{ name: 'Home', path: '/' }];
     breadcrumbs={breadcrumbs}
   />
 
-  <div class="container-page py-12">
-    <div class="grid gap-6 sm:grid-cols-2">
+  <div class="container-page py-16">
+    <div class="grid gap-px bg-slate-300 sm:grid-cols-2">
       {
         locations.map((location) => (
           <a
             href={`/service-areas/${location.id}/`}
-            class="block rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-brand-400"
+            class="panel flex flex-col border-0 hover:bg-slate-50"
           >
-            <h2 class="text-xl font-semibold text-brand-900">{location.data.city}, ON</h2>
-            <p class="mt-2 leading-relaxed text-slate-600">{location.data.intro}</p>
-            <span class="mt-4 inline-block font-medium text-brand-600">
-              See {location.data.city} details →
+            <h2 class="panel-title">{location.data.city}, ON</h2>
+            <p class="mt-3 leading-relaxed text-slate-600">{location.data.intro}</p>
+            <p class="label mt-6 border-t border-slate-200 pt-4">
+              {location.data.neighbourhoods.length} neighbourhoods
+            </p>
+            <span class="mt-auto pt-6 text-sm font-semibold text-accent-700">
+              View details &rarr;
             </span>
           </a>
         ))
       }
     </div>
 
-    <section aria-labelledby="also" class="mt-12">
-      <h2 id="also" class="text-2xl font-bold sm:text-3xl">We also work in</h2>
-      <ul class="mt-5 flex flex-wrap gap-2">
+    <section aria-labelledby="also" class="mt-16">
+      <SectionHeading id="also" label="Coverage" title="We also work in" />
+      <ul class="mt-8 flex flex-wrap gap-px bg-slate-300">
         {
-          SITE.serviceAreas.map((area) => (
-            <li class="rounded-full bg-slate-100 px-4 py-1.5 text-sm font-medium text-slate-700">
-              {area}
-            </li>
+          unlistedAreas.map((area) => (
+            <li class="bg-white px-5 py-3 text-sm font-medium text-brand-900">{area}</li>
           ))
         }
       </ul>
-      <p class="mt-4 text-slate-600">
-        Detailed pages for these towns are on the way. In the meantime, get in
-        touch and we'll confirm the requirements for your address.
+      <p class="mt-5 max-w-[62ch] text-slate-600">
+        Detailed pages for these towns are on the way. In the meantime, get in touch
+        and we'll tell you what's involved for your address.
       </p>
     </section>
 
