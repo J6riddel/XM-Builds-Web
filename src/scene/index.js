@@ -1,0 +1,221 @@
+/**
+ * The 3D experience. Lazy-loaded by main.js only when WebGL mode is chosen.
+ * Exposes update(progress) — the ONLY input; the master scroll progress drives
+ * camera, lighting, the tower rise and the interior lights.
+ */
+import {
+  ACESFilmicToneMapping, Color, DirectionalLight, FogExp2, HalfFloatType, HemisphereLight, MathUtils, Mesh,
+  PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
+} from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+import { createSky } from './sky.js';
+import { buildWorld } from './world.js';
+import { buildTower } from './tower.js';
+import { applyRise } from './rise.js';
+import { buildInterior } from './interior.js';
+import { sampleCamera } from './cameraPath.js';
+import { sampleLighting, sunDirection } from './lighting.js';
+import { cityGlow } from './windows.js';
+import { loadModel } from './model.js';
+
+export async function createExperience(canvas, { model, maxPixelRatio = 2 } = {}) {
+  const renderer = new WebGLRenderer({
+    canvas, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: false,
+  });
+  let pixelRatio = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
+  renderer.setPixelRatio(pixelRatio);
+  renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = PCFSoftShadowMap;
+  RectAreaLightUniformsLib.init();
+
+  const scene = new Scene();
+  scene.fog = new FogExp2('#c59a86', 0.001);
+  scene.background = new Color('#101626');
+  const camera = new PerspectiveCamera(42, 1, 0.08, 6000);
+
+  // ---- sky + lights
+  const sky = createSky(4000);
+  scene.add(sky.mesh);
+
+  const sun = new DirectionalLight('#ffa765', 3);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 700 });
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.04;
+  sun.shadow.radius = 3;
+  sun.target.position.set(0, 25, 0);
+  scene.add(sun, sun.target);
+
+  const fill = new DirectionalLight('#6f8dcc', 0.2); // cool dusk sky through the windows
+  fill.position.set(30, 70, 160);
+  scene.add(fill);
+
+  const hemi = new HemisphereLight('#9fb2d2', '#4a3426', 0.7);
+  scene.add(hemi);
+
+  // ---- the procedural world
+  const world = buildWorld();
+  const tower = buildTower();
+  const interior = buildInterior();
+  scene.add(world.group, tower.group, interior.group);
+  applyRise(tower.group);
+  applyRise(interior.group);
+  world.city.pointsMat.fog = false;
+
+  // ---- environment maps for reflections: sunset, dusk, interior
+  const pmrem = new PMREMGenerator(renderer);
+  const bakeSky = (p) => {
+    const L = sampleLighting(p);
+    const mat = sky.mesh.material.clone();
+    mat.uniforms.uTop.value.copy(L.top);
+    mat.uniforms.uMid.value.copy(L.mid);
+    mat.uniforms.uHorizon.value.copy(L.horizon);
+    mat.uniforms.uGlow.value.copy(L.glow);
+    mat.uniforms.uGlowStrength.value = L.glowK;
+    mat.uniforms.uSunDisc.value = 0;
+    sunDirection(L.sunAz, L.sunEl, mat.uniforms.uSunDir.value);
+    const s = new Scene();
+    s.add(new Mesh(sky.mesh.geometry, mat));
+    const rt = pmrem.fromScene(s, 0, 1, 5000);
+    mat.dispose();
+    return rt.texture;
+  };
+  const envs = {
+    sunset: bakeSky(0.2),
+    dusk: bakeSky(0.6),
+    interior: pmrem.fromScene(new RoomEnvironment(), 0.04).texture,
+  };
+  scene.environment = envs.sunset;
+
+  // ---- post: bloom for lamps, windows and the sun; tone mapping in OutputPass
+  const samples = pixelRatio > 1.5 ? 2 : 4;
+  const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples }));
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new Vector2(1, 1), 0.5, 0.55, 1.0);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  // ---- sizing
+  let width = 1;
+  let height = 1;
+  function resize() {
+    width = canvas.clientWidth || window.innerWidth;
+    height = canvas.clientHeight || window.innerHeight;
+    renderer.setSize(width, height, false);
+    composer.setPixelRatio(pixelRatio);
+    composer.setSize(width, height);
+    camera.aspect = width / height;
+    dirty = true;
+  }
+
+  // ---- per-frame update
+  const cam = { pos: new Vector3(), look: new Vector3(), fov: 40 };
+  const sunDir = new Vector3();
+  let lastP = -1;
+  let dirty = true;
+  const perf = { frames: 0, time: 0 };
+
+  function apply(p) {
+    const L = sampleLighting(p);
+    const u = sky.uniforms;
+    u.uTop.value.copy(L.top);
+    u.uMid.value.copy(L.mid);
+    u.uHorizon.value.copy(L.horizon);
+    u.uGlow.value.copy(L.glow);
+    u.uGlowStrength.value = L.glowK;
+    u.uSunDisc.value = Math.min(1, L.sunI / 3.2) * Math.min(1, L.sunEl / 1.5);
+    sunDirection(L.sunAz, L.sunEl, sunDir);
+    u.uSunDir.value.copy(sunDir);
+
+    sun.color.copy(L.sun);
+    sun.intensity = L.sunI;
+    sun.position.copy(sun.target.position).addScaledVector(sunDir, 320);
+    fill.color.copy(L.fill);
+    fill.intensity = L.fillI;
+    hemi.color.copy(L.hemiSky);
+    hemi.groundColor.copy(L.hemiGround);
+    hemi.intensity = L.hemiI;
+    scene.fog.color.copy(L.fog);
+    scene.fog.density = L.fogD;
+    renderer.toneMappingExposure = L.exposure;
+    bloom.strength = L.bloom;
+    scene.environment = envs[L.envMap];
+    scene.environmentIntensity = L.env;
+
+    cityGlow.value = L.city;
+    world.city.pointsMat.opacity = Math.min(1, 0.25 + 0.55 * L.city);
+    world.lampMat.emissiveIntensity = 1.5 + 4 * L.city;
+    interior.setLevel(L.interior);
+    tower.setRise(MathUtils.smoothstep(p, 0.075, 0.215));
+
+    sampleCamera(p, cam);
+    camera.position.copy(cam.pos);
+    camera.lookAt(cam.look);
+    // keep framing on narrow windows: widen the lens as the aspect drops
+    const aspectBoost = camera.aspect < 1.4 ? Math.min(1.45, 1.4 / camera.aspect) : 1;
+    camera.fov = cam.fov * aspectBoost;
+    camera.updateProjectionMatrix();
+    sky.mesh.position.copy(camera.position);
+  }
+
+  function render(p, dt = 16) {
+    if (!dirty && Math.abs(p - lastP) < 1e-6) return false; // idle: nothing moved, skip the GPU work
+    apply(p);
+    composer.render();
+    lastP = p;
+    dirty = false;
+    adapt(dt);
+    return true;
+  }
+
+  // Drop the pixel ratio if frames are consistently slow while moving.
+  function adapt(dt) {
+    if (dt > 100) return; // tab switch / first frame
+    perf.frames++;
+    perf.time += dt;
+    if (perf.frames < 50) return;
+    const avg = perf.time / perf.frames;
+    perf.frames = 0;
+    perf.time = 0;
+    if (avg > 28 && pixelRatio > 1) {
+      pixelRatio = Math.max(1, pixelRatio - 0.25);
+      renderer.setPixelRatio(pixelRatio);
+      resize();
+    }
+  }
+
+  resize();
+  apply(0);
+  // Compile against the composer's render target: materials rendered into a
+  // target get a different shader variant (no in-shader tone mapping) than
+  // ones rendered to the screen, so compiling for the screen would be wasted.
+  if (renderer.compileAsync) {
+    renderer.setRenderTarget(composer.readBuffer);
+    await renderer.compileAsync(scene, camera);
+    renderer.setRenderTarget(null);
+  }
+  render(0);
+
+  if (model?.url) loadModel(model, scene, { world: world.group, tower: tower.group, interior: interior.group }).then(() => (dirty = true));
+
+  return {
+    renderer,
+    scene,
+    camera,
+    render,
+    resize,
+    invalidate() { dirty = true; },
+    dispose() {
+      renderer.dispose();
+      composer.dispose();
+    },
+  };
+}
