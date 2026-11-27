@@ -7,7 +7,7 @@
  */
 import './styles/main.css';
 import { site, chapters, beats, model } from './config.js';
-import { decideMode, prefersReducedMotion } from './ui/mode.js';
+import { decideMode, prefersReducedMotion, isMobileDevice } from './ui/mode.js';
 import { renderApp } from './ui/render.js';
 import { initScroll, gsap, ScrollTrigger } from './ui/scroll.js';
 import { createBeats } from './ui/beats.js';
@@ -16,6 +16,7 @@ import { createHud, chapterAt } from './ui/hud.js';
 const params = new URLSearchParams(location.search);
 const captureP = params.has('capture') ? parseFloat(params.get('capture')) || 0 : null;
 const mode = decideMode(params);
+const mobile = isMobileDevice();
 const reduced = prefersReducedMotion();
 const html = document.documentElement;
 html.dataset.mode = mode;
@@ -24,6 +25,8 @@ if (captureP !== null) html.classList.add('is-capture');
 const dom = renderApp(mode);
 const scroll = initScroll({ smooth: mode === '3d' && captureP === null, reduced });
 const hud = createHud(dom, chapters, site.timecode);
+// mobile browsers resize the viewport as the URL bar shows/hides; don't re-layout the journey for that
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 // ------------------------------------------------------------- layout cache
 let pageMax = 1;
@@ -154,7 +157,7 @@ function start3D() {
 
   const boot = () =>
     import('./scene/index.js')
-      .then(({ createExperience }) => createExperience(dom.canvas, { model }))
+      .then(({ createExperience }) => createExperience(dom.canvas, { model, mobile: mobile && captureP === null }))
       .then((e) => {
         exp = e;
         window.addEventListener('resize', () => e.resize());

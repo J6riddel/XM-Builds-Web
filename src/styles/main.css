@@ -540,9 +540,10 @@ p { margin: 0; }
   .hud-tc { bottom: 18px; }
 
   .hero-word { font-size: 47vw; }
-  .journey--static .hero-word { bottom: 5svh; }
+  .hero-word { bottom: 5svh; }
   .journey--static .beat--hero .hero-body { display: block; left: var(--gutter); right: var(--gutter); bottom: auto; top: 54svh; max-width: 340px; }
-  .journey--static .beat--hero .hero-copy { bottom: auto; top: 36svh; }
+  .beat--hero .hero-copy { bottom: auto; top: 36svh; }
+  .journey--3d .beat-inner { right: var(--gutter); max-width: none; bottom: 11svh; }
   .h-sans { font-size: clamp(46px, 13vw, 92px); }
   .h-serif { font-size: clamp(44px, 12.4vw, 88px); }
   .beat-body { font-size: 14px; margin-top: 22px; }

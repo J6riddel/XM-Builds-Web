@@ -25,8 +25,8 @@ interior lights, text beats and HUD. No other trigger touches the camera.
 
 | Mode | When | What you get |
 |---|---|---|
-| `3d` | desktop with WebGL2 | sticky canvas + text overlay over a 1000vh scroll track |
-| `static` | width < 820px, touch tablets, `prefers-reduced-motion`, no WebGL2, or WebGL failure | stacked full-height chapters with rendered stills, native scroll |
+| `3d` | any device with WebGL2 (phones get a lighter profile: pixel ratio ≤ 1.5, 1024² hard shadows, no MSAA) | sticky canvas + text overlay over a 1000vh scroll track |
+| `static` | `prefers-reduced-motion`, data-saver, < 2 GB device memory, no WebGL2, or WebGL failure | stacked full-height chapters with rendered stills, native scroll |
 
 Force either with `?mode=3d` or `?mode=static`.
 

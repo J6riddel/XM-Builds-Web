@@ -5,7 +5,7 @@
  */
 import {
   ACESFilmicToneMapping, Color, DirectionalLight, FogExp2, HalfFloatType, HemisphereLight, MathUtils, Mesh,
-  PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
+  PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
 } from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -24,7 +24,7 @@ import { sampleLighting, sunDirection } from './lighting.js';
 import { cityGlow } from './windows.js';
 import { loadModel } from './model.js';
 
-export async function createExperience(canvas, { model, maxPixelRatio = 2 } = {}) {
+export async function createExperience(canvas, { model, mobile = false, maxPixelRatio = mobile ? 1.5 : 2 } = {}) {
   const renderer = new WebGLRenderer({
     canvas, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: false,
   });
@@ -32,7 +32,8 @@ export async function createExperience(canvas, { model, maxPixelRatio = 2 } = {}
   renderer.setPixelRatio(pixelRatio);
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFSoftShadowMap;
+  // phones: cheaper hardware PCF instead of the soft multi-tap filter
+  renderer.shadowMap.type = mobile ? PCFShadowMap : PCFSoftShadowMap;
   RectAreaLightUniformsLib.init();
 
   const scene = new Scene();
@@ -46,7 +47,7 @@ export async function createExperience(canvas, { model, maxPixelRatio = 2 } = {}
 
   const sun = new DirectionalLight('#ffa765', 3);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.setScalar(mobile ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 700 });
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.04;
@@ -96,7 +97,7 @@ export async function createExperience(canvas, { model, maxPixelRatio = 2 } = {}
   scene.environment = envs.sunset;
 
   // ---- post: bloom for lamps, windows and the sun; tone mapping in OutputPass
-  const samples = pixelRatio > 1.5 ? 2 : 4;
+  const samples = mobile ? 0 : pixelRatio > 1.5 ? 2 : 4;
   const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples }));
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new Vector2(1, 1), 0.5, 0.55, 1.0);
@@ -106,9 +107,12 @@ export async function createExperience(canvas, { model, maxPixelRatio = 2 } = {}
   // ---- sizing
   let width = 1;
   let height = 1;
-  function resize() {
-    width = canvas.clientWidth || window.innerWidth;
-    height = canvas.clientHeight || window.innerHeight;
+  function resize(force = false) {
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
+    if (!force && w === width && h === height) return; // e.g. mobile URL bar toggling
+    width = w;
+    height = h;
     renderer.setSize(width, height, false);
     composer.setPixelRatio(pixelRatio);
     composer.setSize(width, height);
@@ -185,10 +189,10 @@ export async function createExperience(canvas, { model, maxPixelRatio = 2 } = {}
     const avg = perf.time / perf.frames;
     perf.frames = 0;
     perf.time = 0;
-    if (avg > 28 && pixelRatio > 1) {
+    if (avg > (mobile ? 24 : 28) && pixelRatio > 1) {
       pixelRatio = Math.max(1, pixelRatio - 0.25);
       renderer.setPixelRatio(pixelRatio);
-      resize();
+      resize(true);
     }
   }
 

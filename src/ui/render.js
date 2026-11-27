@@ -92,7 +92,10 @@ function journey3d() {
   return `
   <div class="journey journey--3d" id="journey">
     <div class="stage">
-      <img class="stage-poster" src="${esc(chapters[0].still)}" alt="" fetchpriority="high" />
+      <picture>
+        ${chapters[0].stillMobile ? `<source media="(max-width: 820px) and (orientation: portrait)" srcset="${esc(chapters[0].stillMobile)}" />` : ''}
+        <img class="stage-poster" src="${esc(chapters[0].still)}" alt="" fetchpriority="high" />
+      </picture>
       <canvas class="stage-canvas" aria-label="3D fly-through of ${esc(site.name)} ${esc(site.suffix)}"></canvas>
       <div class="stage-loading"><span></span>PREPARING THE SITE</div>
       <div class="stage-beats">${beats.map(beatMarkup).join('')}</div>
