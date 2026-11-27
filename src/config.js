@@ -8,17 +8,20 @@
  * `at` values are positions on the master scroll progress (0 → 1) of the
  * 3D fly-through. Each beat fades in around `at[0]` and out around `at[1]`.
  * The camera path that matches these chapters lives in src/scene/cameraPath.js.
+ *
+ * Business details (phone, email, hours, service area) come from the main
+ * branch's src/config/site.ts. Keep the two in sync.
  */
 
 export const site = {
-  name: 'SOLCO',
-  suffix: 'RESIDENCES',
-  city: 'LOS ANGELES',
-  /** Shown as "SOLCO / LOS ANGELES" under the logo. */
+  name: 'XM',
+  suffix: 'BUILDS',
+  city: 'YORK REGION',
+  /** Shown as "XM BUILDS / YORK REGION" under the logo. */
   get subline() {
-    return `${this.name} / ${this.city}`;
+    return `${this.name} ${this.suffix} / ${this.city}`;
   },
-  bookLabel: 'BOOK A VIEWING',
+  bookLabel: 'GET A QUOTE',
   /** Length of the fly-through scroll track, in viewport heights. */
   journeyLength: 1000,
   /** Timecode bottom-left: total running time the scroll maps onto (seconds) and fps. */
@@ -26,10 +29,10 @@ export const site = {
 };
 
 export const nav = [
-  { num: '01', label: 'PROJECT', href: '#chapter-1' },
-  { num: '02', label: 'ARCHITECTURE', href: '#chapter-2' },
-  { num: '03', label: 'RESIDENCES', href: '#residences' },
-  { num: '04', label: 'LOCATION', href: '#closing' },
+  { num: '01', label: 'PROCESS', href: '#chapter-1' },
+  { num: '02', label: 'CRAFT', href: '#chapter-3' },
+  { num: '03', label: 'SERVICES', href: '#residences' },
+  { num: '04', label: 'CONTACT', href: '#closing' },
 ];
 
 /**
@@ -41,122 +44,126 @@ export const nav = [
  */
 export const chapters = [
   { id: 1, num: '01', title: 'THE SITE', range: [0.0, 0.17], still: '/stills/01.jpg', stillMobile: '/stills/01-m.jpg' },
-  { id: 2, num: '02', title: 'THE TOWER', range: [0.17, 0.42], still: '/stills/02.jpg', stillMobile: '/stills/02-m.jpg' },
-  { id: 3, num: '03', title: 'THE SEAM', range: [0.42, 0.58], still: '/stills/03.jpg', stillMobile: '/stills/03-m.jpg' },
-  { id: 4, num: '04', title: 'THE LOGGIA', range: [0.58, 0.75], still: '/stills/04.jpg', stillMobile: '/stills/04-m.jpg' },
-  { id: 5, num: '05', title: 'THE INTERIOR', range: [0.75, 1.0], still: '/stills/05.jpg', stillMobile: '/stills/05-m.jpg' },
+  { id: 2, num: '02', title: 'THE BUILD', range: [0.17, 0.42], still: '/stills/02.jpg', stillMobile: '/stills/02-m.jpg' },
+  { id: 3, num: '03', title: 'THE DETAIL', range: [0.42, 0.58], still: '/stills/03.jpg', stillMobile: '/stills/03-m.jpg' },
+  { id: 4, num: '04', title: 'THE OUTDOOR ROOM', range: [0.58, 0.75], still: '/stills/04.jpg', stillMobile: '/stills/04-m.jpg' },
+  { id: 5, num: '05', title: 'THE FINISH', range: [0.75, 1.0], still: '/stills/05.jpg', stillMobile: '/stills/05-m.jpg' },
 ];
 
 /**
  * Text beats over the fly-through. `chapter` links a beat to a chapter for
  * static mode. `layout`: 'hero' | 'left' (bottom-left headline) | 'cta'.
  * `ghost`: very large outlined word drifting behind the headline (optional).
+ * The hero `word` fills the screen width at about five characters.
  */
 export const beats = [
   {
     chapter: 1,
     layout: 'hero',
     at: [0.0, 0.075],
-    word: 'SOLCO',
-    headline: ['Private residences', 'in Los Angeles'],
+    word: 'XM',
+    headline: ['Custom decks & fences', 'across York Region'],
     body:
-      'A tower of bronze glass and pale stone, rising from a quiet corner lot ' +
-      'between the palms and the hills. Forty-two homes, each opened to the sky.',
+      'Decks, fences and home renovations built for Ontario winters — footings below ' +
+      'the frost line, framing sized for the span, and a fixed written quote before work starts.',
     scrollHint: 'SCROLL TO ENTER',
   },
   {
     chapter: 2,
     layout: 'left',
     at: [0.19, 0.29],
-    ghost: 'GESTURE',
-    headline: ['THREE GESTURES,', 'one building.'],
-    body: 'A glass shaft, a stone spine and a low east wing — held together as one calm form.',
+    ghost: 'FOOTING',
+    headline: ['FROM THE GROUND,', 'up.'],
+    body: 'Footings go below the frost line, so what we build doesn’t heave after its first winter.',
   },
   {
     chapter: 2,
     layout: 'left',
     at: [0.3, 0.41],
-    ghost: 'FORM',
-    headline: ['FROM NOTHING,', 'a form.'],
-    body: 'Gold-bronze against the Los Angeles skyline, catching the last of the sun.',
+    ghost: 'PLAN',
+    headline: ['MEASURED TWICE,', 'built once.'],
+    body:
+      'A site visit, a layout and a fixed written price. No verbal numbers, ' +
+      'and no allowances that quietly balloon later.',
   },
   {
     chapter: 3,
     layout: 'left',
     at: [0.44, 0.57],
-    ghost: 'SEAM',
-    headline: ['A SEAM', 'of stone.'],
+    ghost: 'DETAIL',
+    headline: ['THE PART', 'you don’t see.'],
     body:
-      'A pale stone spine runs the full height of the facade, splitting the glass ' +
-      'and opening every home to the sky.',
+      'What decides whether a deck is still solid in fifteen years is invisible once it’s ' +
+      'finished — footing depth, joist spacing, how the ledger is flashed and fastened.',
   },
   {
     chapter: 4,
     layout: 'left',
     at: [0.6, 0.72],
     headline: ['A ROOM', 'outdoors.'],
-    body: 'Every residence opens onto a deep glass loggia — warm light inside, the city spread out behind.',
+    body:
+      'Pressure-treated, cedar, composite or PVC — a deck designed around how you actually want to use the space.',
   },
   {
     chapter: 5,
     layout: 'left',
     at: [0.77, 0.85],
-    headline: ['DARK WOOD,\nPALE STONE,', 'indirect light.'],
-    body: 'Walnut, travertine and light that never shows its source.',
+    headline: ['WOOD, STONE,', 'warm light.'],
+    body: 'Renovations finished with the same care as the structure behind them.',
   },
   {
     chapter: 5,
     layout: 'left',
     at: [0.86, 0.93],
-    headline: ['THE CITY,', 'in silence.'],
-    body:
-      'Wood, stone and warm light. Traffic outside — and inside, only the rhythm of home.',
+    headline: ['BUILT FOR', 'Ontario winters.'],
+    body: 'Freeze-thaw, road salt and months of snow load. We build for the climate, not for photographs.',
   },
   {
     chapter: 5,
     layout: 'cta',
     at: [0.945, 1.01],
-    headline: ['SEE IT', 'in person.'],
+    headline: ['START WITH', 'a site visit.'],
     buttons: [
-      { label: 'BOOK A PRIVATE VIEWING', href: '#closing', style: 'solid' },
-      { label: 'EXPLORE THE RESIDENCES', href: '#residences', style: 'outline' },
+      { label: 'REQUEST A QUOTE', href: '#closing', style: 'solid' },
+      { label: 'EXPLORE SERVICES', href: '#residences', style: 'outline' },
     ],
   },
 ];
 
 export const residences = {
-  label: 'THE RESIDENCES',
-  intro: 'Forty-two homes across twenty-nine floors. Three ways to live in the tower.',
+  label: 'WHAT WE BUILD',
+  intro: 'Custom decks, fences and home renovations across York Region and the Greater Toronto Area.',
   items: [
     {
-      name: 'LOGGIA RESIDENCE',
-      meta: ['2 – 3 BEDROOMS', '1,950 – 2,600 SF', 'FLOORS 4 – 18'],
+      name: 'CUSTOM DECKS',
+      meta: ['PRESSURE-TREATED · CEDAR', 'COMPOSITE · PVC', 'FOOTINGS BELOW FROST'],
       image: '/stills/res-loggia.jpg',
     },
     {
-      name: 'CORNER RESIDENCE',
-      meta: ['3 BEDROOMS', '2,800 – 3,300 SF', 'FLOORS 8 – 24'],
-      image: '/stills/res-corner.jpg',
+      name: 'FENCE INSTALLATION',
+      meta: ['PRIVACY · BOARD-ON-BOARD', 'COMPOSITE · CHAIN LINK', 'POOL ENCLOSURES'],
+      image: '/stills/01.jpg',
     },
     {
-      name: 'PENTHOUSE',
-      meta: ['4 BEDROOMS', '5,400 SF', 'FLOORS 27 – 29'],
-      image: '/stills/res-penthouse.jpg',
+      name: 'HOME RENOVATIONS',
+      meta: ['INTERIORS', 'FIXED WRITTEN QUOTES', 'YORK REGION & THE GTA'],
+      image: '/stills/res-corner.jpg',
     },
   ],
 };
 
 export const closing = {
-  headline: ['BOOK A', 'private viewing.'],
-  body: 'The sales gallery is open by appointment, seven days a week.',
+  headline: ['GET A', 'written quote.'],
+  body: 'We walk the site, measure, and give you a fixed written price. Booking over winter is how you get an early-summer start.',
+  /** columns[1].lines[1] must stay the email: the closing button mails it. */
   columns: [
-    { title: 'SALES GALLERY', lines: ['By appointment', 'Los Angeles, California'] },
-    { title: 'CONTACT', lines: ['+1 (310) 555-0142', 'viewings@solco.example'] },
-    { title: 'FOLLOW', lines: ['Instagram', 'Journal'] },
-    { title: 'LEGAL', lines: ['Privacy', 'Equal Housing Opportunity'] },
+    { title: 'SERVICE AREA', lines: ['York Region & the GTA', 'Aurora · Newmarket · Richmond Hill', 'Vaughan · Markham · King City'] },
+    { title: 'CONTACT', lines: ['(437) 545-0470', 'xavier@xmbuilds.com'] },
+    { title: 'HOURS', lines: ['Mon – Fri  8:00 – 18:00', 'Sat  9:00 – 16:00'] },
+    { title: 'SERVICES', lines: ['Custom decks', 'Fence installation', 'Home renovations'] },
   ],
-  copyright: '© SOLCO RESIDENCES. ALL RENDERINGS ARE ARTIST CONCEPTS.',
-  loopLabel: 'RETURN TO THE SITE',
+  copyright: '© XM BUILDS. 3D SCENES ARE ILLUSTRATIVE.',
+  loopLabel: 'BACK TO THE TOP',
 };
 
 /**
