@@ -72,22 +72,22 @@ export const beats = [
     chapter: 2,
     layout: 'left',
     at: [0.19, 0.29],
-    headline: ['FOOTINGS', 'below frost.'],
-    body: 'We set footings below the local frost line to limit frost heave.',
+    headline: ['BASEMENT', 'remodeling.'],
+    body: 'We finish basements: framing, insulation, drywall, flooring, lighting and bathrooms.',
   },
   {
     chapter: 2,
     layout: 'left',
     at: [0.3, 0.41],
-    headline: ['FIXED SCOPE', 'written price.'],
-    body: 'You get a fixed written scope and price before work starts, with one point of contact for trades, scheduling and budget.',
+    headline: ['THE FRAME', 'behind the walls.'],
+    body: 'We check beam spans and connections against the drawings before framing inspections.',
   },
   {
     chapter: 3,
     layout: 'left',
     at: [0.44, 0.57],
-    headline: ['THE FRAME', 'behind the walls.'],
-    body: 'We check beam spans and connections against the drawings before framing inspections.',
+    headline: ['FIXED SCOPE', 'written price.'],
+    body: 'You get a fixed written scope and price before work starts, with one point of contact for trades, scheduling and budget.',
   },
   {
     chapter: 4,
@@ -100,15 +100,15 @@ export const beats = [
     chapter: 5,
     layout: 'left',
     at: [0.77, 0.85],
-    headline: ['FINAL', 'walk-through.'],
-    body: 'We walk the finished rooms with you and record any outstanding work before handover.',
+    headline: ['FULL', 'interiors.'],
+    body: 'We finish the inside as part of the same build: drywall, flooring, trim, millwork and lighting.',
   },
   {
     chapter: 5,
     layout: 'left',
     at: [0.86, 0.93],
-    headline: ['WINTER', 'in Ontario.'],
-    body: 'We size roof framing for local snow loads and detail exterior drainage for freeze-thaw cycles.',
+    headline: ['KITCHEN', 'remodeling.'],
+    body: 'We plan the layout, cabinets, counters and plumbing and electrical rough-ins, then manage every trade through to install.',
   },
   {
     chapter: 5,
@@ -157,6 +157,24 @@ export const closing = {
   ],
   copyright: '© XM BUILDS. 3D SCENES ARE ILLUSTRATIVE.',
   loopLabel: 'BACK TO THE TOP',
+};
+
+/**
+ * Project enquiry form, shown in the contact section (#quote).
+ * `endpoint`: where the form POSTs its JSON. '/api/quote' is the Vercel
+ * function in api/quote.js, which emails the enquiry (see that file for the
+ * env vars it needs). Set it to null to fall back to opening the visitor's
+ * email app with the enquiry pre-filled to closing.columns[1].lines[1].
+ */
+export const quoteForm = {
+  endpoint: '/api/quote',
+  label: 'START A PROJECT',
+  title: 'Tell us about your project.',
+  roles: ['Homeowner', 'General Contractor', 'Property Manager / Real Estate Investor'],
+  projectTypes: ['New Construction', 'Renovation or Remodeling', 'General Contracting', 'Something Else'],
+  submitLabel: 'SEND ENQUIRY',
+  successTitle: 'Thanks, we got it.',
+  successBody: 'We’ll be in touch within one business day.',
 };
 
 /**

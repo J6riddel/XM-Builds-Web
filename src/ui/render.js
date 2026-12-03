@@ -4,7 +4,7 @@
  *   3d     — a sticky stage (canvas + text overlay) above tall spacer sections
  *   static — stacked full-height chapters with a still image behind each
  */
-import { site, nav, chapters, beats, residences, closing } from '../config.js';
+import { site, nav, chapters, beats, residences, closing, quoteForm } from '../config.js';
 
 const esc = (s = '') =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -57,7 +57,7 @@ function header() {
     <nav class="nav" aria-label="Primary">
       ${nav.map((n) => `<a href="${esc(n.href)}"><span>${esc(n.num)}</span>${esc(n.label)}</a>`).join('')}
     </nav>
-    <a class="pill pill--cream hdr-cta" href="#closing">${esc(site.bookLabel)}</a>
+    <a class="pill pill--cream hdr-cta" href="#quote">${esc(site.bookLabel)}</a>
   </header>`;
 }
 
@@ -141,6 +141,56 @@ function residencesSection() {
   </section>`;
 }
 
+function choiceGroup(name, legend, options) {
+  return `
+      <fieldset class="qf-group">
+        <legend class="label">${esc(legend)}</legend>
+        <div class="qf-choices">
+          ${options
+            .map((o) => `<label class="qf-choice"><input type="radio" name="${name}" value="${esc(o)}" required /><span>${esc(o)}</span></label>`)
+            .join('')}
+        </div>
+      </fieldset>`;
+}
+
+function quoteFormMarkup() {
+  const f = quoteForm;
+  return `
+    <div class="quote reveal" id="quote">
+      <div class="quote-head">
+        <p class="label"><span class="line"></span>${esc(f.label)}</p>
+        <p class="quote-title">${esc(f.title)}</p>
+      </div>
+      <form class="qf" novalidate>
+        ${choiceGroup('role', 'Who are you?', f.roles)}
+        <div class="qf-row">
+          <label class="qf-field">
+            <span class="label">Name</span>
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="qf-field">
+            <span class="label">Phone or email</span>
+            <input type="text" name="contact" autocomplete="email" required />
+          </label>
+        </div>
+        <label class="qf-hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        ${choiceGroup('projectType', 'Project type', f.projectTypes)}
+        <label class="qf-field">
+          <span class="label">Project details</span>
+          <textarea name="details" rows="5" data-lenis-prevent placeholder="Location, scope, timeline, budget range: whatever you know so far."></textarea>
+        </label>
+        <div class="qf-foot">
+          <p class="qf-status" role="status" aria-live="polite"></p>
+          <button type="submit" class="pill pill--white">${esc(f.submitLabel)}</button>
+        </div>
+      </form>
+      <div class="qf-done" hidden>
+        <p class="quote-title">${esc(f.successTitle)}</p>
+        <p>${esc(f.successBody)}</p>
+      </div>
+    </div>`;
+}
+
 function closingSection() {
   return `
   <section class="closing" id="closing">
@@ -148,9 +198,10 @@ function closingSection() {
       ${headline(closing.headline, 'h2', 'closing-title')}
       <div class="closing-side">
         <p>${esc(closing.body)}</p>
-        <a class="pill pill--white" href="mailto:${esc(closing.columns[1].lines[1])}">${esc(site.bookLabel)}</a>
+        <a class="pill pill--white" href="#quote">${esc(site.bookLabel)}</a>
       </div>
     </div>
+    ${quoteFormMarkup()}
     <div class="closing-cols reveal">
       ${closing.columns
         .map((c) => `<div><p class="label">${esc(c.title)}</p>${c.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>`)

@@ -155,7 +155,8 @@ export function buildInterior() {
   const fz = 2.2;
   add(box(travertine, x0, x0 + 0.32, 0, H, fz - 1.2, fz + 1.2));
   add(box(black, x0 + 0.2, x0 + 0.33, 0.42, 0.98, fz - 0.75, fz + 0.75, { cast: false }));
-  add(box(fireGlow, x0 + 0.25, x0 + 0.33, 0.47, 0.62, fz - 0.65, fz + 0.65, { cast: false }));
+  // glow face sits 1 cm proud of the surround: coplanar faces z-fight and flash as the camera moves
+  add(box(fireGlow, x0 + 0.25, x0 + 0.34, 0.47, 0.62, fz - 0.65, fz + 0.65, { cast: false }));
   add(box(travertine, x0 + 0.32, x0 + 0.62, 0, 0.36, fz - 1.4, fz + 1.4)); // hearth bench
   // rug, sofa facing the fire, coffee table, chairs, lamps
   add(hplane(linen, -5.0, -1.55, 0.55, 3.85, 0.008));

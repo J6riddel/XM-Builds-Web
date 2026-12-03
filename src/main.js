@@ -12,6 +12,7 @@ import { renderApp } from './ui/render.js';
 import { initScroll, gsap, ScrollTrigger } from './ui/scroll.js';
 import { createBeats } from './ui/beats.js';
 import { createHud, chapterAt } from './ui/hud.js';
+import { initQuoteForm } from './ui/quoteForm.js';
 
 const params = new URLSearchParams(location.search);
 const captureP = params.has('capture') ? parseFloat(params.get('capture')) || 0 : null;
@@ -23,6 +24,7 @@ html.dataset.mode = mode;
 if (captureP !== null) html.classList.add('is-capture');
 
 const dom = renderApp(mode);
+initQuoteForm(dom.root);
 const scroll = initScroll({ smooth: mode === '3d' && captureP === null, reduced });
 const hud = createHud(dom, chapters, site.timecode);
 // mobile browsers resize the viewport as the URL bar shows/hides; don't re-layout the journey for that
@@ -65,7 +67,7 @@ document.addEventListener('click', (e) => {
   else {
     const target = href.length > 1 && document.querySelector(href);
     if (!target) return;
-    y = target.getBoundingClientRect().top + scroll.y;
+    y = target.getBoundingClientRect().top + scroll.y - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
   }
   e.preventDefault();
   scroll.scrollTo(y);
