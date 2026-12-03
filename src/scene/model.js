@@ -1,6 +1,6 @@
 /**
  * GLB HOOK — load your own model (Meshy AI, Spline, Blender…) in place of
- * the procedural tower or the whole world. Configure it in src/config.js →
+ * the procedural house or the whole world. Configure it in src/config.js →
  * `model`. The loader is only downloaded when a URL is set.
  */
 export async function loadModel(config, scene, parts) {
@@ -19,13 +19,13 @@ export async function loadModel(config, scene, parts) {
       }
     });
     scene.add(root);
-    if (config.replace === 'all') {
-      parts.world.visible = false;
-      parts.tower.visible = false;
-      parts.interior.visible = false;
-    } else {
-      parts.tower.visible = false;
-    }
+    // 'house' (or the old 'tower') hides the procedural house, its deck and blueprint;
+    // 'all' hides every procedural object
+    const hide = config.replace === 'all' ? Object.values(parts) : [parts.house, parts.deck, parts.blueprint];
+    hide.forEach((g) => {
+      g.visible = false;
+      g.userData.hidden = true;
+    });
     return root;
   } catch (err) {
     console.warn('[SOLCO] Could not load model, keeping the procedural scene.', err);

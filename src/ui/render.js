@@ -23,12 +23,10 @@ function beatMarkup(b, i) {
   if (b.layout === 'hero') {
     return `
     <div class="beat beat--hero" data-beat="${i}">
-      <div class="hero-copy">
-        <p class="hero-sub"><em>${esc(b.headline[0])}</em> <span>${esc(b.headline[1])}</span></p>
-        <p class="hero-hint"><span class="dash"></span>${esc(b.scrollHint)}</p>
+      <div class="hero-intro">
+        <h1 class="hero-logo"><img src="/xm-logo.svg" alt="${esc(site.name)} ${esc(site.suffix)}" width="1004" height="536" fetchpriority="high" /></h1>
+        <ul class="hero-offerings">${b.offerings.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
       </div>
-      <p class="hero-body">${esc(b.body)}</p>
-      <h1 class="hero-word" aria-label="${esc(site.name)} ${esc(site.suffix)}">${esc(b.word)}</h1>
     </div>`;
   }
   const ghost = b.ghost ? `<div class="beat-ghost" aria-hidden="true">${esc(b.ghost)}</div>` : '';
@@ -53,8 +51,8 @@ function header() {
   return `
   <header class="hdr">
     <div class="hdr-brand">
-      <a class="logo" href="#chapter-1" data-chapter-link="1"><b>${esc(site.name)}</b><small>${esc(site.suffix)}</small></a>
-      <p class="logo-sub">${esc(site.subline)}</p>
+      <a class="logo" href="#chapter-1" data-chapter-link="1"><img src="/xm-logo.svg" alt="${esc(site.name)} ${esc(site.suffix)}" width="1004" height="536" /></a>
+      <span class="logo-sub">${esc(site.name)} ${esc(site.suffix)}</span>
     </div>
     <nav class="nav" aria-label="Primary">
       ${nav.map((n) => `<a href="${esc(n.href)}"><span>${esc(n.num)}</span>${esc(n.label)}</a>`).join('')}
@@ -66,10 +64,6 @@ function header() {
 function hud() {
   return `
   <div class="hud" aria-hidden="false">
-    <div class="hud-chapter" aria-live="polite">
-      <i class="br br-tl"></i><i class="br br-tr"></i><i class="br br-bl"></i><i class="br br-br"></i>
-      <span class="hud-chapter-text">${esc(chapters[0].num)} — ${esc(chapters[0].title)}</span>
-    </div>
     <ol class="hud-list">
       ${chapters
         .map(
@@ -79,7 +73,6 @@ function hud() {
         )
         .join('')}
     </ol>
-    <button type="button" class="hud-scroll" aria-label="Scroll to next chapter"><span>SCROLL</span></button>
     <div class="hud-tc"><i class="rec"></i><span class="tc-label">TC</span><span class="tc">00:00:00:00</span></div>
   </div>`;
 }
@@ -190,9 +183,7 @@ export function renderApp(mode, root = document.getElementById('app')) {
     canvas: root.querySelector('.stage-canvas'),
     beatEls: [...root.querySelectorAll('[data-beat]')],
     hud: root.querySelector('.hud'),
-    hudText: root.querySelector('.hud-chapter-text'),
     hudButtons: [...root.querySelectorAll('.hud-list button')],
-    scrollBtn: root.querySelector('.hud-scroll'),
     tc: root.querySelector('.tc'),
     residences: root.querySelector('#residences'),
   };

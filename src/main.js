@@ -71,12 +71,6 @@ document.addEventListener('click', (e) => {
   scroll.scrollTo(y);
 });
 
-dom.scrollBtn.addEventListener('click', () => {
-  const next = hud.active + 1;
-  if (next < chapters.length && !html.classList.contains('is-after')) scroll.scrollTo(chapterY(chapters[next].id));
-  else scroll.scrollTo(dom.residences.getBoundingClientRect().top + scroll.y);
-});
-
 // HUD fades its chapter widgets once the fly-through is over
 ScrollTrigger.create({
   trigger: dom.residences,

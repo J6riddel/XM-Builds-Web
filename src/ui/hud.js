@@ -21,8 +21,6 @@ export function createHud(dom, chapters, timecode) {
     update(chapterIndex, pageFraction) {
       if (chapterIndex !== active) {
         active = chapterIndex;
-        const c = chapters[chapterIndex];
-        dom.hudText.textContent = `${c.num} — ${c.title}`;
         dom.hudButtons.forEach((b, i) => {
           b.classList.toggle('is-active', i === chapterIndex);
           if (i === chapterIndex) b.setAttribute('aria-current', 'step');

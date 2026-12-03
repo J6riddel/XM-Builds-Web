@@ -1,7 +1,8 @@
 # SOLCO Residences — scroll-driven 3D site
 
-A website you step inside. Scrolling flies a camera from an empty LA lot at sunset, up a
-bronze-glass tower, round its stone spine, through a loggia and into the residence.
+XM Builds is a general contractor for custom homes, additions and whole-home renovations
+in York Region and the GTA. The scroll-driven site follows a build from an empty lot
+through structure, outdoor living and finished interiors.
 
 ```bash
 npm install
@@ -18,8 +19,8 @@ Stack: Vite + vanilla JS · Three.js · GSAP + ScrollTrigger · Lenis (synced to
 
 **One master progress value (0 → 1)** drives everything. A single ScrollTrigger maps the
 `#journey` scroll track to `master.target`; every frame `master.value` is damped toward it
-(the film-dolly feel), and that one value drives the camera, lighting, tower rise,
-interior lights, text beats and HUD. No other trigger touches the camera.
+(the film-dolly feel), and that one value drives the camera, lighting,
+interior lights, the build sequence, text beats and HUD. No other trigger touches the camera.
 
 **Two modes** (`src/ui/mode.js`):
 
@@ -31,7 +32,7 @@ interior lights, text beats and HUD. No other trigger touches the camera.
 Force either with `?mode=3d` or `?mode=static`.
 
 **Fast first paint:** the first screen is HTML/CSS plus a ~110 KB poster still. The
-Three.js scene (~250 KB gzipped) is lazy-loaded after `load` + idle and fades in over the
+Three.js scene (~275 KB gzipped) is lazy-loaded after `load` + idle and fades in over the
 poster. Pixel ratio is capped at 2 and drops automatically if frames run slow. The
 renderer skips frames when nothing moves.
 
@@ -52,16 +53,23 @@ src/ui/
   mode.js                  3d vs static decision
 src/scene/
   index.js                 renderer, lights, env maps, bloom, per-frame apply(progress)
+  floorplan.js             ★ THE HOUSE AS DATA: walls, openings, rooms, levels, roofs, porch, deck
+  rise.js                  ★ build sequence: stage timings + the sweep/reveal shader patch
   cameraPath.js            ★ camera keyframes (progress → position / look-at / fov)
   lighting.js              ★ time-of-day keyframes (sunset → dusk → amber interior)
-  dims.js                  tower / lot / residence dimensions in metres
-  world.js                 ground, street, fence, palms, streetlights, city, hills
-  tower.js                 the three masses, stone spine, slabs, balconies, rise ring
-  interior.js              loggia + living room + kitchen, lamps and cove lights
-  windows.js               shader patch: procedural lit windows / glass pane variation
-  rise.js                  "from nothing" reveal (height uniform, shadow-safe)
+  house.js                 generates the house from the plan: footings, foundation, slab, stud
+                           framing, joists, trusses, sheathing, brick, siding, shingles, trim,
+                           windows, doors, drywall, floors, stair (also builds the neighbours)
+  deck.js                  generates the deck: piers, posts, beam, joists, boards, stairs, railing
+  blueprint.js             the gold plan lines, door swings, dimensions and room labels
+  interior.js              furniture + lamps for the kitchen, dining and living room
+  geom.js                  wall frames, opening-aware wall pieces, members, prisms
+  dims.js                  lot, street and neighbouring rows in metres
+  world.js                 lawns, street, sidewalks, driveways, fences, maples + spruce,
+                           neighbouring houses, streetlights, horizon tree line
+  windows.js               shader patch: procedural lit windows for distant houses
   sky.js                   gradient dusk sky dome with sun
-  textures.js              procedural canvas textures (stone, walnut, asphalt, fronds…)
+  textures.js              procedural canvas textures (brick, siding, shingles, OSB, lumber…)
   model.js                 optional GLB loader hook
 public/stills/             rendered stills: chapter posters (+ -m portrait) and residence thumbnails
 ```
@@ -73,34 +81,53 @@ public/stills/             rendered stills: chapter posters (+ -m portrait) and 
 Everything is in **`src/config.js`**:
 
 - **Project name / city:** `site.name`, `site.suffix`, `site.city` (the "SOLCO / LOS ANGELES"
-  sub-line is built from these). The hero word is `beats[0].word`.
+  sub-line is built from these). The opening black logo screen is `beats[0]`: its `offerings` are the line under the logo, and its `at` / `fadeOut` set when the black lifts onto the floor plan.
 - **Nav:** `nav` — labels and anchors (`#chapter-N`, `#residences`, `#closing`).
 - **Chapter titles:** `chapters[].title` (feeds the top-right label, right-hand list and kickers).
 - **Headlines:** `beats[].headline` is `[sans, serif]` — the first half renders in the cream
-  condensed sans, the second in gold italic serif. `\n` forces a line break.
+  condensed sans, the second in gold upright sans. `\n` forces a line break.
   `body` is the small paragraph, `ghost` the big outlined word behind it, `at` the
   `[in, out]` window on master progress.
 - **Residences list / footer:** `residences` and `closing`.
 - **Page title + meta description:** `index.html`.
 
 If you add or remove beats or move chapter ranges, check the camera keys in
-`src/scene/cameraPath.js` still line up (each key has a `p` progress value).
+`src/scene/cameraPath.js` and the stage timings in `src/scene/rise.js` still line up
+(each has a `p` progress value).
+
+## Changing the house
+
+Everything 3D is generated from **`src/scene/floorplan.js`**, so edit the plan and the
+blueprint, framing, cladding, glazing and interior walls all follow:
+
+- **Walls** are centreline segments `{ a: [x, z], b: [x, z] }` per floor (`exterior`,
+  `interior`), in metres. x is east, z is towards the street, the house is centred on 0.
+- **Openings** sit on a wall: `at` (distance from `a` to the centre), `w`, `sill`, `head`
+  and `type` (`window` · `door` · `patio` · `garage` · `opening`). `glass: 'clear'` makes a
+  window see-through into the furnished rooms; others glow warm at dusk.
+- **Rooms** are labels at a centre point. **LEVELS** sets floor heights, **ROOFS** the gables
+  (pitch, eaves, rake), **PORCH** the front steps, **DECK** the deck (size, height,
+  `material: 'cedar' | 'composite'`, joist spacing, railing, stair position).
+- The build order and timing is **`STAGES`** in `src/scene/rise.js`: each stage has a
+  progress window `p` and a sweep axis; the sweep extents are derived from the plan.
+- Furniture in `src/scene/interior.js` is placed against the main-floor rooms; move it
+  if you move the kitchen, living or dining walls.
 
 ## Changing the flight or the light
 
 - `src/scene/cameraPath.js` — edit `KEYS`. Each key: `p` (progress), `pos`, `look`, `fov`.
 - `src/scene/lighting.js` — edit `LIGHT_KEYS`: sun angle/colour, sky gradient, fog,
   exposure, city glow, interior lamp level, bloom.
-- `src/scene/dims.js` — tower size, floors, and which floor the camera enters.
+- `src/scene/dims.js` — lot size, street position and the rows of neighbouring houses.
 
 Debug: in 3D mode, run `__solco.jump(0.5)` in the console to land on any progress value.
 
 ## Using your own GLB (Meshy AI, Spline, Blender…)
 
-1. Put the file at `public/models/tower.glb`.
-2. In `src/config.js` set `model.url = '/models/tower.glb'`.
-3. `model.replace: 'tower'` hides only the procedural tower (lot, city and interior stay);
-   `'all'` hides the whole procedural world.
+1. Put the file at `public/models/house.glb`.
+2. In `src/config.js` set `model.url = '/models/house.glb'`.
+3. `model.replace: 'house'` hides the procedural house, its blueprint and deck (lot,
+   street, neighbours and interior stay); `'all'` hides the whole procedural world.
 4. Position with `model.position` / `rotationY` / `scale` (metres; lot centred on the origin,
    street along +Z). Then adjust `cameraPath.js` to frame it.
 
@@ -112,9 +139,11 @@ The static-mode images and residence thumbnails are frames of the live scene. Op
 `http://localhost:5173/?capture=0.5` (any progress value): the UI hides and the canvas
 renders that exact frame; `window.__captureReady` turns true when it's done. Screenshot the
 canvas at 1600×1000 (landscape) and 750×1334 (portrait `-m` versions) into `public/stills/`.
-Current values: `01`=0, `02`=0.335, `03`=0.5, `04`=0.69, `05`=0.865, thumbnails 0.735 / 0.905 / 0.995.
+Current values: `01`=0 (also the first-paint poster, so keep it at 0), `02`=0.335,
+`03`=0.5, `04`=0.735, `05`=0.865; thumbnails `res-loggia`=0.765, `res-corner`=0.94,
+`res-penthouse`=0.995 (960×720).
 
 ---
 
-Placeholder content: the phone number (555), `solco.example` email, unit sizes and floor
-counts are illustrative — replace them before going live.
+The 3D scene and stills are illustrative. XM Builds’ contact details, hours and service
+area are listed in `src/config.js`.

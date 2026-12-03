@@ -160,28 +160,266 @@ export const tex = {
       g.globalAlpha = 1;
     });
   },
-  /** Alpha mask for a palm frond: a rachis with drooping leaflets. */
-  frond() {
-    return canvasTex(512, 128, (g, w, h) => {
-      const r = rng(17);
-      g.fillStyle = '#000';
+  /* ---- construction + residential materials. UVs are in metres, so
+     `repeat` = tiles per metre (1 / tile size). ---- */
+
+  /** Kiln-dried SPF lumber: pale, with long grain. */
+  lumber() {
+    return canvasTex(256, 512, (g, w, h) => {
+      const r = rng(41);
+      g.fillStyle = '#d9bc8c';
       g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#fff';
-      g.lineCap = 'round';
-      g.lineWidth = 5;
-      g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
-      for (let x = 12; x < w - 6; x += 5) {
-        const t = x / w;
-        const len = (h / 2) * Math.sin(Math.PI * Math.min(1, t * 1.15)) * (0.75 + r() * 0.25);
-        g.lineWidth = 3.6 * (1 - t * 0.55);
-        for (const s of [-1, 1]) {
-          g.beginPath();
-          g.moveTo(x, h / 2);
-          g.quadraticCurveTo(x + len * 0.35, h / 2 + s * len * 0.6, x + len * 0.7, h / 2 + s * len);
-          g.stroke();
+      mottle(g, w, h, r, 20, ['#cfae7c', '#e6cda0', '#c9a777'], 60, 0.5);
+      for (let i = 0; i < 160; i++) {
+        const x = r() * w;
+        g.strokeStyle = `rgba(150,105,60,${0.08 + r() * 0.2})`;
+        g.lineWidth = 0.5 + r() * 1.6;
+        g.beginPath();
+        g.moveTo(x, 0);
+        for (let y = 0; y <= h; y += 16) g.lineTo(x + Math.sin(y * 0.01 + i) * 2, y);
+        g.stroke();
+      }
+      // the odd knot
+      for (let i = 0; i < 3; i++) {
+        g.fillStyle = 'rgba(120,80,40,0.5)';
+        g.beginPath();
+        g.ellipse(r() * w, r() * h, 4 + r() * 5, 8 + r() * 8, 0, 0, Math.PI * 2);
+        g.fill();
+      }
+    });
+  },
+  /** Oriented strand board. */
+  osb(repeat = [0.8, 0.8]) {
+    return canvasTex(512, 512, (g, w, h) => {
+      const r = rng(43);
+      g.fillStyle = '#c4a271';
+      g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 2600; i++) {
+        const c = ['#b08a58', '#d6b888', '#a07c4c', '#cfae7a', '#8f6c40'][(r() * 5) | 0];
+        g.fillStyle = c;
+        g.globalAlpha = 0.35 + r() * 0.5;
+        g.save();
+        g.translate(r() * w, r() * h);
+        g.rotate((r() - 0.5) * 1.2);
+        g.fillRect(-14 - r() * 18, -2 - r() * 2, 28 + r() * 36, 4 + r() * 4);
+        g.restore();
+      }
+      g.globalAlpha = 1;
+      // sheet joints every 1.22 m (here: one per tile edge)
+      g.fillStyle = 'rgba(70,50,30,0.55)';
+      g.fillRect(0, 0, w, 2);
+      g.fillRect(0, 0, 2, h);
+    }, { repeat });
+  },
+  /** Running-bond brick with mortar joints. One tile = 0.8 m × 0.6 m (8 courses). */
+  brick(colors = ['#8a4b36', '#7a3f2e', '#94553d', '#6e3a2b', '#9c5f45'], mortar = '#b9ae9e', seed = 51) {
+    return canvasTex(512, 512, (g, w, h) => {
+      const r = rng(seed);
+      g.fillStyle = mortar;
+      g.fillRect(0, 0, w, h);
+      const rows = 8;
+      const cols = 2.0; // bricks per row per tile = 4 (tile 0.8 m, brick ~0.2 m)
+      const bh = h / rows;
+      const bw = w / (cols * 2);
+      const j = 5;
+      for (let y = 0; y < rows; y++) {
+        const off = y % 2 ? bw / 2 : 0;
+        for (let x = -1; x < cols * 2 + 1; x++) {
+          const bx = x * bw + off;
+          g.fillStyle = colors[(r() * colors.length) | 0];
+          g.fillRect(bx + j / 2, y * bh + j / 2, bw - j, bh - j);
+          g.globalAlpha = 0.18;
+          g.fillStyle = r() > 0.5 ? '#000' : '#fff';
+          g.fillRect(bx + j / 2, y * bh + j / 2, bw - j, (bh - j) * (0.3 + r() * 0.4));
+          g.globalAlpha = 1;
         }
       }
-    }, { color: false });
+      speckle(g, w, h, r, 4000, ['#3a2018', '#c08a6a', '#5a3022'], [0.6, 1.8], [0.1, 0.35]);
+    }, { repeat: [1 / 0.8, 1 / 0.6] });
+  },
+  /** Horizontal lap siding, 6 boards per metre. */
+  siding() {
+    return canvasTex(256, 512, (g, w, h) => {
+      const r = rng(53);
+      g.fillStyle = '#ffffff';
+      g.fillRect(0, 0, w, h);
+      const n = 6;
+      const bh = h / n;
+      for (let i = 0; i < n; i++) {
+        const y = i * bh;
+        const grd = g.createLinearGradient(0, y, 0, y + bh);
+        grd.addColorStop(0, 'rgba(0,0,0,0.0)');
+        grd.addColorStop(0.85, 'rgba(0,0,0,0.06)');
+        grd.addColorStop(1, 'rgba(0,0,0,0.28)');
+        g.fillStyle = grd;
+        g.fillRect(0, y, w, bh);
+        g.fillStyle = 'rgba(0,0,0,0.45)';
+        g.fillRect(0, y + bh - 3, w, 3);
+      }
+      speckle(g, w, h, r, 1200, ['#d8d8d8', '#f4f4f4'], [0.5, 1.5], [0.2, 0.4]);
+    }, { repeat: [1, 1] });
+  },
+  /** Architectural asphalt shingles. One tile = 1 m. */
+  shingles() {
+    return canvasTex(512, 512, (g, w, h) => {
+      const r = rng(55);
+      g.fillStyle = '#5e5a55';
+      g.fillRect(0, 0, w, h);
+      const rows = 7;
+      const rh = h / rows;
+      for (let y = 0; y < rows; y++) {
+        let x = (y % 2) * 30 - 30;
+        while (x < w) {
+          const tw = 30 + r() * 50;
+          const v = 78 + r() * 44;
+          g.fillStyle = `rgb(${v + 6},${v + 3},${v})`;
+          g.fillRect(x + 2, y * rh + 2, tw - 3, rh - 3);
+          x += tw;
+        }
+        g.fillStyle = 'rgba(0,0,0,0.55)';
+        g.fillRect(0, y * rh + rh - 4, w, 4);
+      }
+      speckle(g, w, h, r, 9000, ['#1e1d1c', '#58554f', '#6a645c'], [0.6, 1.6], [0.2, 0.6]);
+    }, { repeat: [1, 1] });
+  },
+  /** Mown lawn. */
+  grass(repeat) {
+    return canvasTex(512, 512, (g, w, h) => {
+      const r = rng(57);
+      g.fillStyle = '#5f8a3c';
+      g.fillRect(0, 0, w, h);
+      mottle(g, w, h, r, 60, ['#557d34', '#6c9646', '#76994a', '#4d7030'], 60, 0.55);
+      speckle(g, w, h, r, 22000, ['#46672c', '#86a656', '#3e5c26', '#94b064'], [0.6, 1.8], [0.2, 0.7]);
+    }, { repeat });
+  },
+  /** Wide-plank white oak flooring, boards running along v. One tile = 1.2 m. */
+  oak() {
+    return canvasTex(512, 1024, (g, w, h) => {
+      const r = rng(59);
+      g.fillStyle = '#b99467';
+      g.fillRect(0, 0, w, h);
+      const boards = 6;
+      const bw = w / boards;
+      for (let b = 0; b < boards; b++) {
+        const tone = r();
+        g.fillStyle = `rgba(${150 + tone * 50},${115 + tone * 40},${75 + tone * 30},0.6)`;
+        g.fillRect(b * bw, 0, bw, h);
+        for (let i = 0; i < 40; i++) {
+          const x = b * bw + r() * bw;
+          g.strokeStyle = `rgba(110,75,40,${0.06 + r() * 0.18})`;
+          g.lineWidth = 0.5 + r() * 1.5;
+          g.beginPath();
+          g.moveTo(x, 0);
+          for (let y = 0; y <= h; y += 24) g.lineTo(x + Math.sin(y * 0.006 + i) * 3, y);
+          g.stroke();
+        }
+        g.fillStyle = 'rgba(60,40,20,0.55)';
+        g.fillRect(b * bw, 0, 2, h);
+        const end = r() * h;
+        g.fillRect(b * bw, end, bw, 2);
+      }
+    }, { repeat: [1 / 1.2, 1 / 1.2] });
+  },
+  /** Interlocking concrete pavers. One tile = 1.2 m. */
+  pavers(base = '#8d857b') {
+    return canvasTex(512, 512, (g, w, h) => {
+      const r = rng(61);
+      g.fillStyle = '#4f4a44';
+      g.fillRect(0, 0, w, h);
+      const n = 6;
+      const s = w / n;
+      for (let y = 0; y < n * 2; y++) {
+        for (let x = 0; x < n; x++) {
+          const off = y % 2 ? s / 2 : 0;
+          const tone = (r() - 0.5) * 26;
+          g.fillStyle = base;
+          g.filter = `brightness(${100 + tone}%)`;
+          g.fillRect(x * s + off + 2, y * (s / 2) + 2, s - 4, s / 2 - 4);
+          g.fillRect(x * s + off + 2 - w, y * (s / 2) + 2, s - 4, s / 2 - 4);
+        }
+      }
+      g.filter = 'none';
+      speckle(g, w, h, r, 5000, ['#5f5952', '#a39b90'], [0.5, 1.5], [0.2, 0.5]);
+    }, { repeat: [1 / 1.2, 1 / 1.2] });
+  },
+  /** Board-on-board cedar fence, vertical boards. One tile = 1.2 m wide. */
+  fence() {
+    return canvasTex(512, 512, (g, w, h) => {
+      const r = rng(63);
+      g.fillStyle = '#6b5442';
+      g.fillRect(0, 0, w, h);
+      const n = 9;
+      const bw = w / n;
+      for (let i = 0; i < n; i++) {
+        const tone = r();
+        g.fillStyle = `rgb(${120 + tone * 40},${92 + tone * 30},${68 + tone * 22})`;
+        g.fillRect(i * bw + 1, 0, bw - 2, h);
+        for (let k = 0; k < 14; k++) {
+          g.strokeStyle = `rgba(60,40,25,${0.1 + r() * 0.2})`;
+          g.lineWidth = 0.6 + r();
+          const x = i * bw + r() * bw;
+          g.beginPath(); g.moveTo(x, 0); g.lineTo(x + (r() - 0.5) * 4, h); g.stroke();
+        }
+        g.fillStyle = 'rgba(25,15,8,0.6)';
+        g.fillRect(i * bw, 0, 2, h);
+      }
+    }, { repeat: [1 / 1.2, 1 / 1.8] });
+  },
+  /** Deck boards: neutral grain, tinted by material colour (cedar or composite). */
+  deckBoard() {
+    return canvasTex(1024, 128, (g, w, h) => {
+      const r = rng(65);
+      g.fillStyle = '#d8d8d8';
+      g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 70; i++) {
+        const y = r() * h;
+        g.strokeStyle = `rgba(80,60,40,${0.08 + r() * 0.22})`;
+        g.lineWidth = 0.6 + r() * 1.6;
+        g.beginPath();
+        g.moveTo(0, y);
+        for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * 0.008 + i) * 2.5);
+        g.stroke();
+      }
+    }, { repeat: [1 / 2.4, 1 / 0.146] });
+  },
+  /** Sectional garage door: four raised-panel rows. */
+  garageDoor() {
+    return canvasTex(512, 256, (g, w, h) => {
+      g.fillStyle = '#ffffff';
+      g.fillRect(0, 0, w, h);
+      const rows = 4;
+      const rh = h / rows;
+      for (let i = 0; i < rows; i++) {
+        g.fillStyle = 'rgba(0,0,0,0.5)';
+        g.fillRect(0, i * rh, w, 3);
+        g.fillStyle = 'rgba(0,0,0,0.12)';
+        g.fillRect(0, i * rh + rh * 0.45, w, 2);
+        g.fillStyle = 'rgba(255,255,255,0.4)';
+        g.fillRect(0, i * rh + 3, w, 2);
+      }
+    });
+  },
+  /** Lit window seen from outside: curtain folds and a soft lamp-lit gradient (emissive map). */
+  curtain() {
+    return canvasTex(256, 256, (g, w, h) => {
+      const r = rng(67);
+      const grd = g.createLinearGradient(0, 0, 0, h);
+      grd.addColorStop(0, '#b0b0b0');
+      grd.addColorStop(0.6, '#ffffff');
+      grd.addColorStop(1, '#d8d8d8');
+      g.fillStyle = grd;
+      g.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 2) {
+        const f = 0.5 + 0.5 * Math.sin(x * 0.11 + Math.sin(x * 0.031) * 2);
+        g.fillStyle = `rgba(40,30,20,${0.05 + 0.32 * f})`;
+        g.fillRect(x, 0, 2, h);
+      }
+      // a few darker panels: drawn curtains, a bookcase silhouette
+      for (let i = 0; i < 3; i++) {
+        g.fillStyle = `rgba(20,14,10,${0.25 + r() * 0.3})`;
+        g.fillRect(r() * w, 0, 20 + r() * 50, h);
+      }
+    }, { repeat: [1 / 1.3, 1 / 3.05] });
   },
   bark() {
     return canvasTex(64, 512, (g, w, h) => {

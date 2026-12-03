@@ -1,10 +1,11 @@
 /**
  * The 3D experience. Lazy-loaded by main.js only when WebGL mode is chosen.
  * Exposes update(progress) — the ONLY input; the master scroll progress drives
- * camera, lighting, the tower rise and the interior lights.
+ * camera, lighting, the build sequence (blueprint → footings → framing →
+ * envelope → deck) and the interior lights.
  */
 import {
-  ACESFilmicToneMapping, Color, DirectionalLight, FogExp2, HalfFloatType, HemisphereLight, MathUtils, Mesh,
+  ACESFilmicToneMapping, Color, DirectionalLight, FogExp2, HalfFloatType, HemisphereLight, Mesh,
   PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
 } from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -16,8 +17,10 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 import { createSky } from './sky.js';
 import { buildWorld } from './world.js';
-import { buildTower } from './tower.js';
-import { applyRise } from './rise.js';
+import { buildHouse } from './house.js';
+import { buildDeck } from './deck.js';
+import { buildBlueprint } from './blueprint.js';
+import { stageK } from './rise.js';
 import { buildInterior } from './interior.js';
 import { sampleCamera } from './cameraPath.js';
 import { sampleLighting, sunDirection } from './lighting.js';
@@ -37,7 +40,7 @@ export async function createExperience(canvas, { model, mobile = false, maxPixel
   RectAreaLightUniformsLib.init();
 
   const scene = new Scene();
-  scene.fog = new FogExp2('#c59a86', 0.001);
+  scene.fog = new FogExp2('#c59a86', 0.004);
   scene.background = new Color('#101626');
   const camera = new PerspectiveCamera(42, 1, 0.08, 6000);
 
@@ -48,11 +51,12 @@ export async function createExperience(canvas, { model, mobile = false, maxPixel
   const sun = new DirectionalLight('#ffa765', 3);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(mobile ? 1024 : 2048);
-  Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 700 });
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.04;
+  // tight around the lot: the house, its neighbours' near walls and the yard trees
+  Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 150, far: 480 });
+  sun.shadow.bias = -0.0003;
+  sun.shadow.normalBias = 0.03;
   sun.shadow.radius = 3;
-  sun.target.position.set(0, 25, 0);
+  sun.target.position.set(2, 2, -4);
   scene.add(sun, sun.target);
 
   const fill = new DirectionalLight('#6f8dcc', 0.2); // cool dusk sky through the windows
@@ -62,14 +66,14 @@ export async function createExperience(canvas, { model, mobile = false, maxPixel
   const hemi = new HemisphereLight('#9fb2d2', '#4a3426', 0.7);
   scene.add(hemi);
 
-  // ---- the procedural world
+  // ---- the procedural world, all generated from floorplan.js
+  if (document.fonts?.ready) await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
   const world = buildWorld();
-  const tower = buildTower();
+  const house = buildHouse();
+  const deck = buildDeck();
+  const blueprint = buildBlueprint();
   const interior = buildInterior();
-  scene.add(world.group, tower.group, interior.group);
-  applyRise(tower.group);
-  applyRise(interior.group);
-  world.city.pointsMat.fog = false;
+  scene.add(world.group, house.group, deck.group, blueprint.group, interior.group);
 
   // ---- environment maps for reflections: sunset, dusk, interior
   const pmrem = new PMREMGenerator(renderer);
@@ -155,10 +159,14 @@ export async function createExperience(canvas, { model, mobile = false, maxPixel
     scene.environmentIntensity = L.env;
 
     cityGlow.value = L.city;
-    world.city.pointsMat.opacity = Math.min(1, 0.25 + 0.55 * L.city);
     world.lampMat.emissiveIntensity = 1.5 + 4 * L.city;
-    interior.setLevel(L.interior);
-    tower.setRise(MathUtils.smoothstep(p, 0.075, 0.215));
+    world.update(p, L.city);
+    blueprint.update(p);
+    const glaze = house.update(p, L.interior);
+    deck.update(p, L.interior);
+    // the rooms are furnished once the drywall is up; lamps come on with the windows
+    interior.group.visible = !interior.group.userData.hidden && stageK('finish', p) >= 1;
+    interior.setLevel(L.interior * Math.max(0, glaze * 2 - 1));
 
     sampleCamera(p, cam);
     camera.position.copy(cam.pos);
@@ -208,7 +216,7 @@ export async function createExperience(canvas, { model, mobile = false, maxPixel
   }
   render(0);
 
-  if (model?.url) loadModel(model, scene, { world: world.group, tower: tower.group, interior: interior.group }).then(() => (dirty = true));
+  if (model?.url) loadModel(model, scene, { world: world.group, house: house.group, deck: deck.group, blueprint: blueprint.group, interior: interior.group }).then(() => (dirty = true));
 
   return {
     renderer,

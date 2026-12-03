@@ -16,14 +16,14 @@ const ease = (x) => {
 export function createBeats(els, beats) {
   const items = els.map((el) => {
     const b = beats[Number(el.dataset.beat)];
-    return { el, a: b.at[0], b: b.at[1], cta: b.layout === 'cta', shown: null, key: '' };
+    return { el, a: b.at[0], b: b.at[1], fadeOut: b.fadeOut ?? FADE, cta: b.layout === 'cta', shown: null, key: '' };
   });
 
   return {
     update(p) {
       for (const it of items) {
         const inK = it.a <= 0.0001 ? 1 : ease((p - it.a) / FADE);
-        const outK = it.b >= 1 ? 1 : ease((it.b - p) / FADE);
+        const outK = it.b >= 1 ? 1 : ease((it.b - p) / it.fadeOut);
         const vis = Math.min(inK, outK);
         const on = vis > 0.001;
         if (on !== it.shown) {

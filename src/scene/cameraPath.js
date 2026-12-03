@@ -9,30 +9,47 @@
  * The camera is then damped toward the evaluated point by the caller.
  */
 import { Vector3 } from 'three';
-import { UNIT_Y, UNIT } from './dims.js';
+import { EYE } from './dims.js';
+import { DECK, FLOORS } from './floorplan.js';
 
-const eye = UNIT_Y + 1.5; // standing eye height inside the residence
+const deckEye = DECK.top + 1.6;
+// the patio door's open half (house.js parks the sliding panel over the fixed one)
+const back = FLOORS[0].exterior.find((w) => w.id === 'back');
+const patio = back.openings.find((o) => o.type === 'patio');
+const doorX = back.a[0] - (patio.at + patio.w / 4); // the back wall runs from x = 6 towards x = −6
 
+// Every height stays under ~25 m: this is a house, not a tower.
 export const KEYS = [
-  // 01 THE SITE — across the street at sunset, the vacant lot, palms and fence
-  { p: 0.0, pos: [5, 4.6, 66], look: [-3, 6.5, 0], fov: 42 },
-  { p: 0.07, pos: [2, 3.6, 49], look: [-1, 8, 0], fov: 41 },
-  // 02 THE TOWER — pull back and look up as it rises; then wide against the skyline
-  { p: 0.15, pos: [-20, 5, 66], look: [0, 36, 0], fov: 44 },
-  { p: 0.25, pos: [-58, 16, 98], look: [2, 54, 0], fov: 38 },
-  { p: 0.36, pos: [-125, 32, 165], look: [14, 56, -16], fov: 34 },
-  // 03 THE SEAM — fly up alongside and orbit the stone spine
-  { p: 0.46, pos: [44, 44, 56], look: [7, 60, 9], fov: 38 },
-  { p: 0.54, pos: [22, 84, 36], look: [6.5, 78, 10], fov: 40 },
-  // 04 THE LOGGIA — orbit round to the recessed room, then approach
-  { p: 0.62, pos: [-38, 58, 50], look: [-6, UNIT_Y + 1, 8], fov: 40 },
-  { p: 0.7, pos: [-23, UNIT_Y + 3.2, 25], look: [-5, UNIT_Y + 1.2, 7], fov: 42 },
-  // 05 THE INTERIOR — over the balustrade, through the glass, living room → kitchen
-  { p: 0.76, pos: [-2.8, eye + 0.05, UNIT.zEdge + 0.9], look: [-2.2, eye - 0.25, 3], fov: 46 },
-  { p: 0.81, pos: [-1.6, eye, UNIT.zGlass - 1.2], look: [0.2, eye - 0.55, -1], fov: 50 },
-  { p: 0.88, pos: [0.4, eye - 0.05, 3.4], look: [-5.5, eye - 0.6, -0.4], fov: 50 },
-  { p: 0.94, pos: [-4.6, eye, 3.9], look: [-8.6, eye - 0.75, 0.6], fov: 50 },
-  { p: 1.0, pos: [-8.4, eye - 0.05, 3.1], look: [-3.5, eye + 0.1, 14], fov: 52 },
+  // 01 THE SITE — opens behind the black logo screen (config.js hero beat), already
+  // high over the lot looking down, so the black lifts straight onto the floor plan
+  // as it draws itself; the camera settles slowly while the plan completes
+  { p: 0.0, pos: [3.0, 31, 6.2], look: [3.0, 0, -1.2], fov: 44 },
+  { p: 0.15, pos: [3.0, 24, 5.0], look: [3.0, 0, -1.0], fov: 46 },
+  // footings and slab come up; the camera drops and starts to circle
+  { p: 0.19, pos: [0.5, 17, 11.5], look: [2.0, 0.6, -1.5], fov: 43 },
+  // 02 THE BUILD — orbit low around the framing
+  // (side yards are ~4 m wide, so the camera crosses them above the neighbours' garage roofs)
+  { p: 0.235, pos: [-10.5, 5.0, 15.5], look: [1.0, 2.4, -0.8], fov: 42 },
+  { p: 0.285, pos: [-12.5, 7.0, 1.5], look: [0.0, 2.8, -1.2], fov: 44 },
+  { p: 0.335, pos: [-11.5, 9.5, -16], look: [1.0, 4.6, -1.0], fov: 42 },
+  { p: 0.38, pos: [1.5, 11.5, -20.5], look: [2.0, 5.6, -1.0], fov: 42 },
+  { p: 0.42, pos: [12.5, 11.5, -16.5], look: [2.5, 5.0, -1.0], fov: 42 },
+  { p: 0.445, pos: [15.5, 15.0, 9.5], look: [1.5, 4.0, 0.0], fov: 44 },
+  // 03 THE DETAIL — over the garage side to the front, then low and close to the brick and trim
+  { p: 0.47, pos: [15.0, 6.0, 15.5], look: [4.0, 3.6, 1.0], fov: 42 },
+  { p: 0.53, pos: [7.5, 1.9, 13.5], look: [2.0, 4.4, 4.0], fov: 44 },
+  { p: 0.58, pos: [-7.6, 2.6, 8.0], look: [-6.2, 2.0, -6.0], fov: 46 },
+  // 04 THE OUTDOOR ROOM — down the side yard into the backyard, and watch the deck go in
+  { p: 0.61, pos: [-8.0, 3.4, -11.8], look: [-3.3, 1.1, -7.5], fov: 46 },
+  { p: 0.645, pos: [-11.5, 5.0, -17.5], look: [-3.3, 0.9, -7.0], fov: 42 },
+  { p: 0.685, pos: [-5.0, 4.0, -17.5], look: [-3.3, 1.1, -7.0], fov: 42 },
+  { p: 0.725, pos: [0.8, 3.0, -15.0], look: [-3.0, 1.7, -6.5], fov: 44 },
+  // 05 THE FINISH — up the deck stairs, through the patio door, kitchen → living room
+  { p: 0.775, pos: [DECK.stairs.at, deckEye - 0.6, -11.6], look: [doorX, 2.4, -5], fov: 46 },
+  { p: 0.815, pos: [doorX, deckEye, -7.4], look: [doorX, EYE - 0.2, -3], fov: 48 },
+  { p: 0.855, pos: [doorX, EYE, -4.25], look: [-0.6, EYE - 0.55, -2.6], fov: 50 },
+  { p: 0.91, pos: [doorX + 0.2, EYE, -1.7], look: [-5.6, EYE - 0.85, 2.3], fov: 50 },
+  { p: 1.0, pos: [-1.0, EYE, -0.9], look: [-4.6, EYE - 0.7, 3.8], fov: 52 },
 ];
 
 const keys = KEYS.map((k) => ({ p: k.p, pos: new Vector3(...k.pos), look: new Vector3(...k.look), fov: k.fov }));

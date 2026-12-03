@@ -3,7 +3,7 @@
  *
  * Headlines are written as [sans, serif]:
  *   the first string is set in the bold condensed cream sans (uppercase),
- *   the second in the gold italic serif. Use '\n' to force a line break.
+ *   the second in the gold upright sans. Use '\n' to force a line break.
  *
  * `at` values are positions on the master scroll progress (0 → 1) of the
  * 3D fly-through. Each beat fades in around `at[0]` and out around `at[1]`.
@@ -30,8 +30,8 @@ export const site = {
 
 export const nav = [
   { num: '01', label: 'PROCESS', href: '#chapter-1' },
-  { num: '02', label: 'CRAFT', href: '#chapter-3' },
-  { num: '03', label: 'SERVICES', href: '#residences' },
+  { num: '02', label: 'STRUCTURE', href: '#chapter-3' },
+  { num: '03', label: 'WHAT WE BUILD', href: '#residences' },
   { num: '04', label: 'CONTACT', href: '#closing' },
 ];
 
@@ -54,113 +54,106 @@ export const chapters = [
  * Text beats over the fly-through. `chapter` links a beat to a chapter for
  * static mode. `layout`: 'hero' | 'left' (bottom-left headline) | 'cta'.
  * `ghost`: very large outlined word drifting behind the headline (optional).
- * The hero `word` fills the screen width at about five characters.
+ * `fadeOut`: how much progress the beat takes to fade out (default 0.022).
+ *
+ * The hero is the opening black screen: the logo centred with the offerings
+ * underneath. Its copy clears first, then the black lifts onto the floor plan
+ * as it starts drawing itself (the plan draws 0.08 \u2192 0.142, see rise.js).
  */
 export const beats = [
   {
     chapter: 1,
     layout: 'hero',
-    at: [0.0, 0.075],
-    word: 'XM',
-    headline: ['Custom decks & fences', 'across York Region'],
-    body:
-      'Decks, fences and home renovations built for Ontario winters — footings below ' +
-      'the frost line, framing sized for the span, and a fixed written quote before work starts.',
-    scrollHint: 'SCROLL TO ENTER',
+    at: [0.0, 0.11],
+    fadeOut: 0.06,
+    offerings: ['General Contracting', 'Home Building', 'Outdoor Living'],
   },
   {
     chapter: 2,
     layout: 'left',
     at: [0.19, 0.29],
-    ghost: 'FOOTING',
-    headline: ['FROM THE GROUND,', 'up.'],
-    body: 'Footings go below the frost line, so what we build doesn’t heave after its first winter.',
+    headline: ['FOOTINGS', 'below frost.'],
+    body: 'We set footings below the local frost line to limit frost heave.',
   },
   {
     chapter: 2,
     layout: 'left',
     at: [0.3, 0.41],
-    ghost: 'PLAN',
-    headline: ['MEASURED TWICE,', 'built once.'],
-    body:
-      'A site visit, a layout and a fixed written price. No verbal numbers, ' +
-      'and no allowances that quietly balloon later.',
+    headline: ['FIXED SCOPE', 'written price.'],
+    body: 'You get a fixed written scope and price before work starts, with one point of contact for trades, scheduling and budget.',
   },
   {
     chapter: 3,
     layout: 'left',
     at: [0.44, 0.57],
-    ghost: 'DETAIL',
-    headline: ['THE PART', 'you don’t see.'],
-    body:
-      'What decides whether a deck is still solid in fifteen years is invisible once it’s ' +
-      'finished — footing depth, joist spacing, how the ledger is flashed and fastened.',
+    headline: ['THE FRAME', 'behind the walls.'],
+    body: 'We check beam spans and connections against the drawings before framing inspections.',
   },
   {
     chapter: 4,
     layout: 'left',
     at: [0.6, 0.72],
-    headline: ['A ROOM', 'outdoors.'],
-    body:
-      'Pressure-treated, cedar, composite or PVC — a deck designed around how you actually want to use the space.',
+    headline: ['OUTDOOR', 'living.'],
+    body: 'We include covered rooms, decks and fences in the same build schedule.',
   },
   {
     chapter: 5,
     layout: 'left',
     at: [0.77, 0.85],
-    headline: ['WOOD, STONE,', 'warm light.'],
-    body: 'Renovations finished with the same care as the structure behind them.',
+    headline: ['FINAL', 'walk-through.'],
+    body: 'We walk the finished rooms with you and record any outstanding work before handover.',
   },
   {
     chapter: 5,
     layout: 'left',
     at: [0.86, 0.93],
-    headline: ['BUILT FOR', 'Ontario winters.'],
-    body: 'Freeze-thaw, road salt and months of snow load. We build for the climate, not for photographs.',
+    headline: ['WINTER', 'in Ontario.'],
+    body: 'We size roof framing for local snow loads and detail exterior drainage for freeze-thaw cycles.',
   },
   {
     chapter: 5,
     layout: 'cta',
     at: [0.945, 1.01],
-    headline: ['START WITH', 'a site visit.'],
+    headline: ['BOOK A', 'site visit.'],
     buttons: [
-      { label: 'REQUEST A QUOTE', href: '#closing', style: 'solid' },
-      { label: 'EXPLORE SERVICES', href: '#residences', style: 'outline' },
+      { label: 'PLAN A SITE VISIT', href: '#closing', style: 'solid' },
+      { label: 'WHAT WE BUILD', href: '#residences', style: 'outline' },
     ],
   },
 ];
 
 export const residences = {
-  label: 'WHAT WE BUILD',
-  intro: 'Custom decks, fences and home renovations across York Region and the Greater Toronto Area.',
+  label: 'CUSTOM BUILD SERVICES',
+  intro: 'We build custom homes, additions and whole-home renovations across York Region and the GTA. One team coordinates drawings and runs the job from site work to handover.',
   items: [
     {
-      name: 'CUSTOM DECKS',
-      meta: ['PRESSURE-TREATED · CEDAR', 'COMPOSITE · PVC', 'FOOTINGS BELOW FROST'],
+      name: 'CUSTOM HOMES',
+      // TODO: confirm new-home builder licence details before publishing a licence claim.
+      meta: ['NEW CUSTOM HOMES', 'KNOCK-DOWN REBUILDS', 'SITE WORK · HANDOVER'],
       image: '/stills/res-loggia.jpg',
     },
     {
-      name: 'FENCE INSTALLATION',
-      meta: ['PRIVACY · BOARD-ON-BOARD', 'COMPOSITE · CHAIN LINK', 'POOL ENCLOSURES'],
+      name: 'ADDITIONS & RENOVATIONS',
+      meta: ['REAR · SECOND-STOREY', 'GARAGE · BASEMENT', 'WHOLE-HOME RENOVATIONS'],
       image: '/stills/01.jpg',
     },
     {
-      name: 'HOME RENOVATIONS',
-      meta: ['INTERIORS', 'FIXED WRITTEN QUOTES', 'YORK REGION & THE GTA'],
+      name: 'GENERAL CONTRACTING',
+      meta: ['PERMITS · TRADES · SCHEDULE', 'FIXED SCOPE · WRITTEN PRICE', 'DECKS · FENCES · PERGOLAS'],
       image: '/stills/res-corner.jpg',
     },
   ],
 };
 
 export const closing = {
-  headline: ['GET A', 'written quote.'],
-  body: 'We walk the site, measure, and give you a fixed written price. Booking over winter is how you get an early-summer start.',
+  headline: ['PLAN A', 'site visit.'],
+  body: 'Planning a custom home, addition or whole-home renovation? We’ll walk the site with you and review what needs to go into the written scope.',
   /** columns[1].lines[1] must stay the email: the closing button mails it. */
   columns: [
     { title: 'SERVICE AREA', lines: ['York Region & the GTA', 'Aurora · Newmarket · Richmond Hill', 'Vaughan · Markham · King City'] },
     { title: 'CONTACT', lines: ['(437) 545-0470', 'xavier@xmbuilds.com'] },
     { title: 'HOURS', lines: ['Mon – Fri  8:00 – 18:00', 'Sat  9:00 – 16:00'] },
-    { title: 'SERVICES', lines: ['Custom decks', 'Fence installation', 'Home renovations'] },
+    { title: 'SERVICES', lines: ['Custom homes', 'Additions & renovations', 'General contracting'] },
   ],
   copyright: '© XM BUILDS. 3D SCENES ARE ILLUSTRATIVE.',
   loopLabel: 'BACK TO THE TOP',
@@ -168,15 +161,17 @@ export const closing = {
 
 /**
  * Optional GLB model. Leave `url` null to use the procedural scene.
- * Drop a file in /public/models/ and point to it, e.g. '/models/tower.glb'.
- *   replace: 'tower'  → hides the procedural tower, keeps lot/street/city/interior
+ * Drop a file in /public/models/ and point to it, e.g. '/models/house.glb'.
+ *   replace: 'house'  → hides the procedural house, blueprint and deck; keeps the
+ *                       lot, street, neighbours and interior
  *            'all'    → hides every procedural object (you supply the whole world)
  *   position / rotationY / scale → place the model in the procedural world
- *   (metres; the lot is centred on the origin, the street runs along +Z).
+ *   (metres; the house is centred on the origin, the street runs along +Z).
+ * The procedural house itself is generated from src/scene/floorplan.js.
  */
 export const model = {
   url: null,
-  replace: 'tower',
+  replace: 'house',
   position: [0, 0, 0],
   rotationY: 0,
   scale: 1,

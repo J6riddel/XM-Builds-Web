@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1003.59 536.25">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient-15);
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient-13);
+      }
+
+      .cls-3 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-4 {
+        fill: url(#linear-gradient-10);
+      }
+
+      .cls-5 {
+        fill: url(#linear-gradient-12);
+      }
+
+      .cls-6 {
+        fill: url(#linear-gradient-4);
+      }
+
+      .cls-7 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-8 {
+        fill: url(#linear-gradient-5);
+      }
+
+      .cls-9 {
+        fill: url(#linear-gradient-8);
+      }
+
+      .cls-10 {
+        fill: url(#linear-gradient-14);
+      }
+
+      .cls-11 {
+        fill: url(#linear-gradient-17);
+      }
+
+      .cls-12 {
+        fill: url(#linear-gradient-7);
+      }
+
+      .cls-13 {
+        fill: url(#linear-gradient-9);
+      }
+
+      .cls-14 {
+        fill: url(#linear-gradient-11);
+      }
+
+      .cls-15 {
+        fill: url(#linear-gradient-6);
+      }
+
+      .cls-16 {
+        fill: url(#linear-gradient-16);
+      }
+
+      .cls-17 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-18 {
+        fill: url(#linear-gradient-18);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="517.99" y1="173.49" x2="606.91" y2="173.49" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#efd359"/>
+      <stop offset=".11" stop-color="#fcd25a"/>
+      <stop offset=".4" stop-color="#f7efbb"/>
+      <stop offset=".63" stop-color="#be8e33"/>
+      <stop offset=".79" stop-color="#d8b465"/>
+      <stop offset="1" stop-color="#f1e9af"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="607.21" y1="269.56" x2="705.25" y2="269.56" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-3" x1="505.76" y1="204.42" x2="512.05" y2="204.42" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-4" x1="482.27" y1="214.18" x2="499.8" y2="214.18" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-5" x1="477.57" y1="460.42" x2="501.23" y2="460.42" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-6" x1="510.44" y1="460.36" x2="534.11" y2="460.36" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-7" x1="477.57" y1="493.17" x2="501.23" y2="493.17" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-8" x1="510.44" y1="493.12" x2="534.11" y2="493.12" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-9" x1="302.03" y1="251.02" x2="380.4" y2="251.02" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-10" x1="303.39" y1="435.06" x2="708.13" y2="435.06" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-11" x1="606.57" y1="440.76" x2="1003.59" y2="440.76" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-12" x1="0" y1="445.52" x2="416.24" y2="445.52" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-13" x1="386.74" y1="252.39" x2="397.29" y2="252.39" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-14" x1="401.4" y1="263.96" x2="411.95" y2="263.96" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-15" x1="415.47" y1="275.07" x2="426.01" y2="275.07" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-16" x1="430.04" y1="277.27" x2="440.59" y2="277.27" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-17" x1="444.71" y1="274.17" x2="453.8" y2="274.17" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-18" x1="458.51" y1="271.25" x2="469.06" y2="271.25" xlink:href="#linear-gradient"/>
+  </defs>
+  <polygon class="cls-17" points="606.69 108.41 544.75 170.35 544.97 346.98 517.99 320.04 518.21 88.69 606.91 0 606.69 108.41"/>
+  <polygon class="cls-3" points="607.21 116.33 607.21 324.87 705.14 422.8 705.14 333.91 672.33 296.18 705.25 323.98 705.25 303.63 672.32 267.43 705.25 295.65 705.25 274.98 672.32 239.09 705.25 266.19 705.25 246.68 671.91 209.15 705.25 237.85 705.25 209.46 607.21 116.33"/>
+  <polygon class="cls-7" points="512.05 94.78 512.02 314.07 505.76 307.81 505.79 101.04 512.05 94.78"/>
+  <polygon class="cls-6" points="499.67 303.92 499.8 107.03 482.37 124.45 482.27 321.33 499.67 303.92"/>
+  <rect class="cls-8" x="477.57" y="448.58" width="23.67" height="23.67"/>
+  <rect class="cls-15" x="510.44" y="448.53" width="23.67" height="23.67"/>
+  <rect class="cls-12" x="477.57" y="481.34" width="23.67" height="23.67"/>
+  <rect class="cls-9" x="510.44" y="481.28" width="23.67" height="23.67"/>
+  <polygon class="cls-13" points="370.28 147.64 380.4 152.29 380.4 346.68 370.37 354.4 370.37 162.92 302.03 201.42 370.28 147.64"/>
+  <polygon class="cls-4" points="505.76 333.88 708.13 536.25 643.58 536.25 505.76 398.48 367.99 536.25 303.39 536.25 505.76 333.88"/>
+  <polygon class="cls-14" points="607.43 345.28 778.73 516.58 1003.59 536.25 734.26 536.25 606.57 408.56 607.43 345.28"/>
+  <polygon class="cls-5" points="383.9 356.17 224.86 515.2 0 534.88 269.33 534.88 416.24 387.97 383.9 356.17"/>
+  <polygon class="cls-2" points="386.74 338.26 397.29 348.81 397.29 162.07 386.74 155.98 386.74 338.26"/>
+  <polygon class="cls-10" points="401.4 164.45 411.95 170.54 411.95 363.47 401.4 352.92 401.4 164.45"/>
+  <polygon class="cls-1" points="415.47 172.57 426.01 178.66 426.01 377.58 415.47 366.98 415.47 172.57"/>
+  <polygon class="cls-16" points="430.04 180.98 440.59 187.07 440.59 363 430.04 373.55 430.04 180.98"/>
+  <polygon class="cls-11" points="444.71 189.45 453.8 194.7 453.8 349.8 444.71 358.89 444.71 189.45"/>
+  <polygon class="cls-18" points="458.51 197.42 469.06 203.51 469.06 334.53 458.51 345.08 458.51 197.42"/>
+</svg>
