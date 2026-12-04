@@ -24,8 +24,6 @@ export const site = {
   bookLabel: 'GET A QUOTE',
   /** Length of the fly-through scroll track, in viewport heights. */
   journeyLength: 1000,
-  /** Timecode bottom-left: total running time the scroll maps onto (seconds) and fps. */
-  timecode: { duration: 154, fps: 24 },
 };
 
 export const nav = [
@@ -79,7 +77,7 @@ export const beats = [
     chapter: 2,
     layout: 'left',
     at: [0.3, 0.41],
-    headline: ['THE FRAME', 'behind the walls.'],
+    headline: ['EXPERT FRAMING', 'behind every wall.'],
     body: 'We check beam spans and connections against the drawings before framing inspections.',
   },
   {

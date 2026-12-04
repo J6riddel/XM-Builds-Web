@@ -55,26 +55,10 @@ function header() {
       <span class="logo-sub">${esc(site.name)} ${esc(site.suffix)}</span>
     </div>
     <nav class="nav" aria-label="Primary">
-      ${nav.map((n) => `<a href="${esc(n.href)}"><span>${esc(n.num)}</span>${esc(n.label)}</a>`).join('')}
+      ${nav.map((n) => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join('')}
     </nav>
     <a class="pill pill--cream hdr-cta" href="#quote">${esc(site.bookLabel)}</a>
   </header>`;
-}
-
-function hud() {
-  return `
-  <div class="hud" aria-hidden="false">
-    <ol class="hud-list">
-      ${chapters
-        .map(
-          (c) => `<li><button type="button" data-chapter-link="${c.id}" class="${c.id === 1 ? 'is-active' : ''}">
-            <span class="hud-line"></span><span class="hud-num">${esc(c.num)}</span><span class="hud-title">${esc(c.title)}</span>
-          </button></li>`
-        )
-        .join('')}
-    </ol>
-    <div class="hud-tc"><i class="rec"></i><span class="tc-label">TC</span><span class="tc">00:00:00:00</span></div>
-  </div>`;
 }
 
 function journey3d() {
@@ -218,7 +202,6 @@ function closingSection() {
 export function renderApp(mode, root = document.getElementById('app')) {
   root.innerHTML = `
     ${header()}
-    ${hud()}
     <main>
       ${mode === '3d' ? journey3d() : journeyStatic()}
       ${residencesSection()}
@@ -233,9 +216,6 @@ export function renderApp(mode, root = document.getElementById('app')) {
     stage: root.querySelector('.stage'),
     canvas: root.querySelector('.stage-canvas'),
     beatEls: [...root.querySelectorAll('[data-beat]')],
-    hud: root.querySelector('.hud'),
-    hudButtons: [...root.querySelectorAll('.hud-list button')],
-    tc: root.querySelector('.tc'),
     residences: root.querySelector('#residences'),
   };
 }

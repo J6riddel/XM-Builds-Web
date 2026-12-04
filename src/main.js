@@ -2,16 +2,15 @@
  * Entry point.
  *  1. pick a mode (3d fly-through vs static sections)
  *  2. render the DOM from config
- *  3. one master progress value (0 → 1 over #journey) drives text, HUD and,
+ *  3. one master progress value (0 → 1 over #journey) drives text and,
  *     once lazily loaded, the WebGL camera + lighting
  */
 import './styles/main.css';
-import { site, chapters, beats, model } from './config.js';
+import { chapters, beats, model } from './config.js';
 import { decideMode, prefersReducedMotion, isMobileDevice } from './ui/mode.js';
 import { renderApp } from './ui/render.js';
 import { initScroll, gsap, ScrollTrigger } from './ui/scroll.js';
 import { createBeats } from './ui/beats.js';
-import { createHud, chapterAt } from './ui/hud.js';
 import { initQuoteForm } from './ui/quoteForm.js';
 
 const params = new URLSearchParams(location.search);
@@ -26,23 +25,18 @@ if (captureP !== null) html.classList.add('is-capture');
 const dom = renderApp(mode);
 initQuoteForm(dom.root);
 const scroll = initScroll({ smooth: mode === '3d' && captureP === null, reduced });
-const hud = createHud(dom, chapters, site.timecode);
 // mobile browsers resize the viewport as the URL bar shows/hides; don't re-layout the journey for that
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 // ------------------------------------------------------------- layout cache
-let pageMax = 1;
 let journeyTop = 0;
 let journeyLen = 1;
 function measure() {
-  pageMax = Math.max(1, scroll.max());
   journeyTop = dom.journey.getBoundingClientRect().top + scroll.y;
   journeyLen = Math.max(1, dom.journey.offsetHeight - window.innerHeight);
 }
 ScrollTrigger.addEventListener('refresh', measure);
 measure();
-
-const pageFraction = () => Math.min(1, Math.max(0, scroll.y / pageMax));
 
 // ------------------------------------------------------------- navigation
 function chapterY(id) {
@@ -70,16 +64,13 @@ document.addEventListener('click', (e) => {
     y = target.getBoundingClientRect().top + scroll.y - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
   }
   e.preventDefault();
-  scroll.scrollTo(y);
+  // "Get a quote" jumps straight to the form instead of flying through the journey
+  const instant = href === '#quote';
+  scroll.scrollTo(y, { immediate: instant });
+  if (instant) requestAnimationFrame(() => snapProgress?.());
 });
+let snapProgress = null;
 
-// HUD fades its chapter widgets once the fly-through is over
-ScrollTrigger.create({
-  trigger: dom.residences,
-  start: 'top 65%',
-  onEnter: () => html.classList.add('is-after'),
-  onLeaveBack: () => html.classList.remove('is-after'),
-});
 // header gets a soft backdrop once content scrolls beneath it
 ScrollTrigger.create({
   start: () => (mode === '3d' ? journeyTop + journeyLen + window.innerHeight * 0.5 : window.innerHeight * 0.6),
@@ -96,7 +87,6 @@ document.querySelectorAll('.reveal, .journey--static .beat').forEach((el) => io.
 
 // ------------------------------------------------------------- modes
 if (mode === '3d') start3D();
-else startStatic();
 
 function start3D() {
   const master = { target: captureP ?? 0, value: captureP ?? 0 };
@@ -108,6 +98,12 @@ function start3D() {
       if (captureP === null) master.target = self.progress;
     },
   });
+
+  // skip the camera's glide after an instant jump
+  snapProgress = () => {
+    measure();
+    master.target = master.value = Math.min(1, Math.max(0, (scroll.y - journeyTop) / journeyLen));
+  };
 
   const beatCtl = createBeats(dom.beatEls, beats);
   let exp = null;
@@ -136,7 +132,6 @@ function start3D() {
     const p = master.value;
 
     beatCtl.update(p);
-    hud.update(chapterAt(p, chapters), pageFraction());
     if (exp) {
       exp.render(p, deltaMs);
       if (ticksSinceReady >= 0 && ++ticksSinceReady === 4) window.__captureReady = true;
@@ -166,31 +161,4 @@ function start3D() {
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 150));
   if (document.readyState === 'complete') idle(boot, { timeout: 800 });
   else window.addEventListener('load', () => idle(boot, { timeout: 800 }), { once: true });
-}
-
-function startStatic() {
-  const sections = [...document.querySelectorAll('.chapter')];
-  let active = 0;
-  sections.forEach((s, i) =>
-    ScrollTrigger.create({
-      trigger: s,
-      start: 'top 55%',
-      end: 'bottom 55%',
-      onToggle: (self) => {
-        if (self.isActive) active = i;
-      },
-    })
-  );
-  let queued = false;
-  const tick = () => {
-    queued = false;
-    hud.update(active, pageFraction());
-  };
-  window.addEventListener('scroll', () => {
-    if (!queued) {
-      queued = true;
-      requestAnimationFrame(tick);
-    }
-  }, { passive: true });
-  tick();
 }

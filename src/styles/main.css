@@ -52,7 +52,6 @@ p { margin: 0; }
 .beat-kicker,
 .nav a,
 .pill,
-.hud,
 .logo-sub {
   font-family: var(--f-sans);
   font-weight: 500;
@@ -123,59 +122,7 @@ p { margin: 0; }
 .nav { display: flex; gap: 34px; padding-top: 12px; }
 .nav a { opacity: 0.85; transition: opacity 0.3s; }
 .nav a:hover { opacity: 1; }
-.nav a span { opacity: 0.45; margin-right: 9px; }
 .hdr-cta { margin-top: 1px; }
-
-/* --------------------------------------------------------------- HUD */
-.hud { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
-.hud > * { pointer-events: auto; transition: opacity 0.6s var(--ease); }
-
-.hud-list {
-  position: absolute;
-  right: var(--gutter);
-  top: 50%;
-  transform: translateY(-58%);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 4px;
-  justify-items: end;
-}
-.hud-list button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 0;
-  font-size: 9.5px;
-  letter-spacing: 0.26em;
-  opacity: 0.38;
-  transition: opacity 0.5s var(--ease);
-}
-.hud-list button:hover { opacity: 0.75; }
-.hud-line { display: block; width: 14px; height: 1px; background: currentColor; transition: width 0.6s var(--ease); }
-.hud-num { opacity: 0.8; }
-.hud-list .is-active { opacity: 1; }
-.hud-list .is-active .hud-line { width: 46px; }
-
-.hud-tc {
-  position: absolute;
-  left: var(--gutter);
-  bottom: 26px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 9.5px;
-  letter-spacing: 0.22em;
-  font-variant-numeric: tabular-nums;
-  opacity: 0.7;
-  pointer-events: none;
-}
-.hud-tc .rec { width: 5px; height: 5px; border-radius: 50%; background: #d9573b; animation: blink 1.6s steps(2) infinite; }
-.tc-label { opacity: 0.5; }
-@keyframes blink { 50% { opacity: 0.15; } }
-
-.is-after .hud-list { opacity: 0; pointer-events: none; }
 
 /* --------------------------------------------------------------- stage (3d) */
 .journey { position: relative; }
@@ -547,7 +494,6 @@ p { margin: 0; }
 
 /* --------------------------------------------------------------- capture (stills) */
 .is-capture .hdr,
-.is-capture .hud,
 .is-capture .stage-beats,
 .is-capture .stage-poster,
 .is-capture .stage-loading,
@@ -572,8 +518,6 @@ p { margin: 0; }
   .hdr-brand { gap: 10px; }
   .logo-sub { font-size: min(calc(var(--logo-h) * 0.5), 4.4vw); }
   .hdr-cta { height: 36px; padding: 0 16px; font-size: 9.5px; letter-spacing: 0.2em; }
-  .hud-list { display: none; }
-  .hud-tc { bottom: 18px; }
 
   .hero-logo img { width: min(78vw, 420px); }
   /* stack the offerings on phones; the dots only separate a single row */

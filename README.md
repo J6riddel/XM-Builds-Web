@@ -46,9 +46,8 @@ src/config.js              ★ ALL COPY: name, city, nav, chapters, beats, resid
 src/main.js                boot: mode, master progress, navigation, lazy scene load
 src/styles/main.css        all styling; tokens (colours, fonts) at the top
 src/ui/
-  render.js                builds the DOM from config (header, HUD, journey, residences, closing)
+  render.js                builds the DOM from config (header, journey, residences, closing)
   beats.js                 fades/slides the headlines from master progress (--in/--out/--local)
-  hud.js                   top-right chapter label, right-hand chapter list, timecode
   scroll.js                Lenis + GSAP ticker + ScrollTrigger wiring
   mode.js                  3d vs static decision
 src/scene/
